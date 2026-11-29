@@ -1,4 +1,5 @@
 import React, { FormEvent, useEffect, useRef, useState } from 'react';
+import OEISolutions from './OEISolutions';
 import {
   ArrowDown, ArrowUpRight, Check, Github, Linkedin, Mail, Menu,
   MessageCircle, Send, ShieldCheck, Sparkles, Terminal, X, Zap
@@ -54,7 +55,7 @@ const capabilities = [
   'Applied AI'
 ];
 
-export default function App() {
+function PortfolioStudio() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [chatOpen, setChatOpen] = useState(false);
   const [activePhoto, setActivePhoto] = useState(0);
@@ -339,4 +340,11 @@ export default function App() {
       )}
     </div>
   );
+}
+
+
+export default function App() {
+  return window.location.pathname === '/studio' || window.location.pathname.startsWith('/studio/')
+    ? <PortfolioStudio />
+    : <OEISolutions />;
 }
