@@ -7,7 +7,7 @@ import {
 
 type ChatMessage = { role: 'user' | 'model'; text: string };
 
-const LINKEDIN_URL = 'https://www.linkedin.com/in/omar-el-imarath/';
+const LINKEDIN_URL = 'https://www.linkedin.com/in/omar-el-imarath-943537194/';
 const GITHUB_URL = 'https://github.com/contactelimarath';
 const PROFILE_PHOTOS = [
   {
