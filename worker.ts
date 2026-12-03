@@ -120,6 +120,18 @@ export default {
     }
 
     if (url.pathname.startsWith("/api/")) return json({ error: "Not found" }, 404);
-    return env.ASSETS.fetch(request);
+
+    const assetResponse = await env.ASSETS.fetch(request);
+    const finalSegment = url.pathname.split("/").pop() || "";
+    const isAppRoute = !finalSegment.includes(".");
+    if (assetResponse.status !== 404 || request.method !== "GET" || !isAppRoute) {
+      return assetResponse;
+    }
+
+    // Serve the SPA entry point for client-side routes such as /studio.
+    const fallbackUrl = new URL(request.url);
+    fallbackUrl.pathname = "/";
+    fallbackUrl.search = "";
+    return env.ASSETS.fetch(new Request(fallbackUrl, request));
   },
 };
