@@ -1,9 +1,8 @@
 import React from 'react';
-import { ArrowUpRight, Layers3, Palette, Code2, Mail, Phone, MapPin } from 'lucide-react';
+import { ArrowUpRight, Layers3, Palette, Code2, Mail, MapPin } from 'lucide-react';
 
 const email = 'contact.elimarath@gmail.com';
-const phone = '+94 76 156 2247';
-const address = '311 Dr. Helffinseton Road, Colombo, Sri Lanka';
+const address = 'Sri Lanka · Remote';
 
 const nav = [
   ['Home', '/'],
@@ -37,7 +36,7 @@ function Footer() {
       <div><p className="font-extrabold tracking-[.16em] text-white">OEI SOLUTIONS</p><p className="mt-3 max-w-md text-sm leading-7 text-slate-400">Digital, design and technical solutions shaped around clear requirements and practical outcomes.</p></div>
       <div className="grid gap-3 text-sm text-slate-300 md:justify-self-end">
         <a href={`mailto:${email}`} className="hover:text-white"><Mail className="mr-2 inline h-4 w-4"/>{email}</a>
-        <a href={`tel:${phone.replace(/\s/g, '')}`} className="hover:text-white"><Phone className="mr-2 inline h-4 w-4"/>{phone}</a>
+        
         <span><MapPin className="mr-2 inline h-4 w-4"/>{address}</span>
       </div>
     </div>
@@ -60,7 +59,7 @@ export default function OEISolutions() {
     <Header/>
     <main>
       <section className="relative isolate overflow-hidden border-b border-white/10">
-        <div className="absolute -right-24 -top-32 -z-10 h-[30rem] w-[30rem] rounded-full bg-cyan-400/10 blur-[110px]"/>
+        <div className="absolute -right-24 -top-32 -z-10 h-[30rem] w-[30rem] rounded-full bg-white/5 blur-[110px]"/>
         <div className="mx-auto max-w-7xl px-5 py-20 sm:px-8 sm:py-28">
           <p className="mb-5 text-xs font-bold tracking-[.24em] text-white">OEI SOLUTIONS · SRI LANKA</p>
           <h1 className="max-w-4xl text-5xl font-semibold leading-[1.02] tracking-[-.055em] sm:text-7xl">{page === 'home' ? <>Digital solutions.<br/><span className="text-white">Clear direction.</span></> : title}</h1>
@@ -87,7 +86,7 @@ export default function OEISolutions() {
 
       {page === 'services' && <section className="mx-auto max-w-7xl px-5 py-16 sm:px-8 sm:py-20"><div className="grid gap-4 md:grid-cols-3">{services.map(({icon:Icon,title,text}) => <article key={title} className="rounded-3xl border border-white/10 bg-white/[.035] p-7"><Icon className="h-7 w-7 text-white"/><h2 className="mt-7 text-xl font-semibold">{title}</h2><p className="mt-3 text-sm leading-7 text-slate-400">{text}</p></article>)}</div></section>}
 
-      {page === 'contact' && <section className="mx-auto grid max-w-7xl gap-5 px-5 py-16 sm:px-8 sm:py-20 md:grid-cols-2"><div className="rounded-3xl border border-white/10 bg-white/[.035] p-8"><h2 className="text-2xl font-semibold">Start a conversation</h2><p className="mt-3 text-sm leading-7 text-slate-400">For enquiries about digital, design or technical work, contact OEI Solutions directly.</p><a href={`mailto:${email}?subject=OEI%20Solutions%20enquiry`} className="mt-7 inline-flex items-center rounded-full bg-white px-5 py-3 text-sm font-extrabold text-slate-950">Email OEI Solutions <ArrowUpRight className="ml-2 h-4 w-4"/></a></div><div className="rounded-3xl border border-white/10 bg-white/[.035] p-8"><div className="space-y-5 text-sm text-slate-300"><p><Mail className="mr-3 inline h-5 w-5 text-white"/>{email}</p><p><Phone className="mr-3 inline h-5 w-5 text-white"/>{phone}</p><p><MapPin className="mr-3 inline h-5 w-5 text-white"/>{address}</p></div></div></section>}
+      {page === 'contact' && <section className="mx-auto grid max-w-7xl gap-5 px-5 py-16 sm:px-8 sm:py-20 md:grid-cols-2"><div className="rounded-3xl border border-white/10 bg-white/[.035] p-8"><h2 className="text-2xl font-semibold">Start a conversation</h2><p className="mt-3 text-sm leading-7 text-slate-400">For enquiries about digital, design or technical work, contact OEI Solutions directly.</p><a href={`mailto:${email}?subject=OEI%20Solutions%20enquiry`} className="mt-7 inline-flex items-center rounded-full bg-white px-5 py-3 text-sm font-extrabold text-slate-950">Email OEI Solutions <ArrowUpRight className="ml-2 h-4 w-4"/></a></div><div className="rounded-3xl border border-white/10 bg-white/[.035] p-8"><div className="space-y-5 text-sm text-slate-300"><p><Mail className="mr-3 inline h-5 w-5 text-white"/>{email}</p><p><MapPin className="mr-3 inline h-5 w-5 text-white"/>{address}</p></div></div></section>}
     </main>
     <Footer/>
   </div>;
