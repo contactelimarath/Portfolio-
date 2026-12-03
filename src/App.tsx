@@ -344,7 +344,8 @@ function PortfolioStudio() {
 
 
 export default function App() {
-  return window.location.pathname === '/studio' || window.location.pathname.startsWith('/studio/')
-    ? <PortfolioStudio />
-    : <OEISolutions />;
+  const host = window.location.hostname.toLowerCase();
+  const isFounderPortfolio = host === 'omarelimarath.com' || host === 'www.omarelimarath.com'
+    || window.location.pathname === '/studio' || window.location.pathname.startsWith('/studio/');
+  return isFounderPortfolio ? <PortfolioStudio /> : <OEISolutions />;
 }
