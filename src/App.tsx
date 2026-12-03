@@ -61,7 +61,7 @@ function PortfolioStudio() {
   const [activePhoto, setActivePhoto] = useState(0);
   const [apiState, setApiState] = useState<'checking' | 'online' | 'offline'>('checking');
   const [messages, setMessages] = useState<ChatMessage[]>([
-    { role: 'model', text: "Welcome to Omar El Imarath's Digital Headquarters. I'm AIDEN. I can help you explore the portfolio, identify a specialist, outline a workflow, or connect with Omar." }
+    { role: 'model', text: "Welcome to Omar El Imarath's Digital Headquarters. I am Aiden, the founder-configured AI operational assistant. I can help with project information, technical documentation, research and operational coordination under the founder's authority." }
   ]);
   const [draft, setDraft] = useState('');
   const [sending, setSending] = useState(false);
@@ -321,7 +321,7 @@ function PortfolioStudio() {
             <div className="flex items-center justify-between bg-[#f1f1f1] px-5 py-4 text-[#10120c]">
               <div className="flex items-center gap-3">
                 <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#10120c] text-[#f1f1f1]"><Sparkles size={18} /></div>
-                <div><p className="text-sm font-bold">AIDEN · Personal Trained AI Module</p><p className="mt-0.5 text-[10px] text-[#555555]">Portfolio · Specialist routing · Contact</p></div>
+                <div><p className="text-sm font-bold">AIDEN · Chief Operational Officer (Virtual)</p><p className="mt-0.5 text-[10px] text-[#555555]">Founder-configured AI operational assistant</p></div>
               </div>
               <button onClick={() => setChatOpen(false)} className="rounded-full p-2 hover:bg-black/10" aria-label="Close assistant"><X size={18} /></button>
             </div>
