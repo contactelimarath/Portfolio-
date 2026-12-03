@@ -28,8 +28,8 @@ body {
 
 button, a { -webkit-tap-highlight-color: transparent; }
 button { cursor: pointer; }
-::selection { background: #d5f36a; color: #191a18; }
-:focus-visible { outline: 2px solid #8aa83d; outline-offset: 3px; }
+::selection { background: #f1f1f1; color: #191a18; }
+:focus-visible { outline: 2px solid #bdbdbd; outline-offset: 3px; }
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
