@@ -345,7 +345,12 @@ function PortfolioStudio() {
 
 export default function App() {
   const host = window.location.hostname.toLowerCase();
-  const isFounderPortfolio = host === 'omarelimarath.com' || host === 'www.omarelimarath.com'
-    || window.location.pathname === '/studio' || window.location.pathname.startsWith('/studio/');
+  const siteMode = (import.meta as any).env?.VITE_SITE_MODE as string | undefined;
+  const isFounderPortfolio = siteMode === 'portfolio' || (
+    siteMode !== 'headquarters' && (
+      host === 'omarelimarath.com' || host === 'www.omarelimarath.com'
+      || window.location.pathname === '/studio' || window.location.pathname.startsWith('/studio/')
+    )
+  );
   return isFounderPortfolio ? <PortfolioStudio /> : <OEISolutions />;
 }
