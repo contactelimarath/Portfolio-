@@ -101,37 +101,51 @@ async function handleChat(request: Request, env: Env): Promise<Response> {
   return json({ reply: localReply(body.message), source: "portfolio-fallback" });
 }
 
+const withSecurityHeaders = (response: Response): Response => {
+  const headers = new Headers(response.headers);
+  headers.set("strict-transport-security", "max-age=31536000; includeSubDomains");
+  headers.set("content-security-policy", "default-src 'self' https: data: blob:; script-src 'self' https:; style-src 'self' https: 'unsafe-inline'; img-src 'self' https: data: blob:; font-src 'self' https: data:; connect-src 'self' https: wss:; frame-src 'self' https:; object-src 'none'; base-uri 'self'; frame-ancestors 'none'; form-action 'self' https:; upgrade-insecure-requests");
+  headers.set("x-content-type-options", "nosniff");
+  headers.set("x-frame-options", "DENY");
+  headers.set("referrer-policy", "strict-origin-when-cross-origin");
+  return new Response(response.body, {
+    status: response.status,
+    statusText: response.statusText,
+    headers,
+  });
+};
+
 export default {
   async fetch(request: Request, env: Env): Promise<Response> {
     const url = new URL(request.url);
+    let response: Response;
 
     if (url.pathname === "/api/health") {
-      return request.method === "GET"
+      response = request.method === "GET"
         ? json({ ok: true, service: "portfolio-api", aiConfigured: Boolean(env.GEMINI_API_KEY) })
         : json({ error: "Method not allowed" }, 405);
-    }
-
-    if (url.pathname === "/api/chat") return handleChat(request, env);
-
-    if (url.pathname === "/api/metrics") {
-      return request.method === "GET"
+    } else if (url.pathname === "/api/chat") {
+      response = await handleChat(request, env);
+    } else if (url.pathname === "/api/metrics") {
+      response = request.method === "GET"
         ? json({ published: false, message: "Live performance metrics are not published until independently verified." })
         : json({ error: "Method not allowed" }, 405);
+    } else if (url.pathname.startsWith("/api/")) {
+      response = json({ error: "Not found" }, 404);
+    } else {
+      const assetResponse = await env.ASSETS.fetch(request);
+      const finalSegment = url.pathname.split("/").pop() || "";
+      const isAppRoute = !finalSegment.includes(".");
+      if (assetResponse.status !== 404 || request.method !== "GET" || !isAppRoute) {
+        response = assetResponse;
+      } else {
+        const fallbackUrl = new URL(request.url);
+        fallbackUrl.pathname = "/";
+        fallbackUrl.search = "";
+        response = await env.ASSETS.fetch(new Request(fallbackUrl, request));
+      }
     }
 
-    if (url.pathname.startsWith("/api/")) return json({ error: "Not found" }, 404);
-
-    const assetResponse = await env.ASSETS.fetch(request);
-    const finalSegment = url.pathname.split("/").pop() || "";
-    const isAppRoute = !finalSegment.includes(".");
-    if (assetResponse.status !== 404 || request.method !== "GET" || !isAppRoute) {
-      return assetResponse;
-    }
-
-    // Serve the SPA entry point for client-side routes such as /studio.
-    const fallbackUrl = new URL(request.url);
-    fallbackUrl.pathname = "/";
-    fallbackUrl.search = "";
-    return env.ASSETS.fetch(new Request(fallbackUrl, request));
+    return withSecurityHeaders(response);
   },
 };
