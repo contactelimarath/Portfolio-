@@ -5,7 +5,7 @@ interface Env {
 
 const MODEL = "@cf/zai-org/glm-4.7-flash";
 const CONTACT_EMAIL = "contact.elimarath@gmail.com";
-const LINKEDIN_URL = "https://www.linkedin.com/in/omar-el-imarath/";
+const LINKEDIN_URL = "https://www.linkedin.com/in/omar-el-imarath-943537194/";
 const GITHUB_URL = "https://github.com/contactelimarath";
 
 const SYSTEM_INSTRUCTION = "You are AIDEN, the Personal Trained AI Module for Omar El Imarath's Digital Headquarters.\n" +
