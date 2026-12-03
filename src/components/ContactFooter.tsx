@@ -42,7 +42,7 @@ export const ContactFooter: React.FC = () => {
   const [myInquiries, setMyInquiries] = useState<any[]>([]);
 
   const primaryEmail = "contact.elimarath@gmail.com";
-  const customDomain = "oeielite.dpdns.org";
+  const studioUrl = "https://omarelimarath.contact-elimarath.workers.dev";
   const linkedInUrl = "https://linkedin.com/in/omar-el-imarath";
   const pgpFingerprint = "9F82 C34E 811B 004A 77CD  52A9 4E88 1A09 D193 B78F";
 
@@ -341,7 +341,7 @@ export const ContactFooter: React.FC = () => {
             
             {/* Domain Card */}
             <a
-              href={`https://${customDomain}`}
+              href={studioUrl}
               target="_blank"
               rel="noreferrer"
               className={`flex items-center justify-between p-4 rounded-2xl border transition-all group ${
@@ -365,7 +365,7 @@ export const ContactFooter: React.FC = () => {
                   <span className={`text-xs sm:text-sm font-mono font-bold ${
                     isNova ? 'text-white group-hover:text-rose-300' : 'text-slate-900 group-hover:text-indigo-600'
                   }`}>
-                    {customDomain}
+                    Omar El Imarath Digital Studio
                   </span>
                 </div>
               </div>
