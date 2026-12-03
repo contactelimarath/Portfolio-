@@ -130,14 +130,14 @@ export const HeaderHero: React.FC<HeaderHeroProps> = ({ onOpenAi, onNavigateSect
               </span>
               <span>•</span>
               <a 
-                href="https://oeielite.dpdns.org" 
+                href="https://omarelimarath.contact-elimarath.workers.dev" 
                 target="_blank" 
                 rel="noreferrer" 
                 className={`font-mono text-xs flex items-center gap-1 transition-colors ${
                   isAura ? 'text-indigo-600 hover:text-indigo-800' : 'text-rose-400 hover:text-rose-300'
                 }`}
               >
-                oeielite.dpdns.org
+                Digital Studio
                 <ExternalLink className="w-3 h-3 inline" />
               </a>
             </div>
