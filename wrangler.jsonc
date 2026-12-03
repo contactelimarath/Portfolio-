@@ -6,7 +6,12 @@
     "directory": "./dist",
     "binding": "ASSETS",
     "not_found_handling": "single-page-application",
-    "run_worker_first": ["/*"]
+    "run_worker_first": [
+      "/*"
+    ]
   },
-  "compatibility_date": "2026-11-01"
+  "compatibility_date": "2026-11-01",
+  "ai": {
+    "binding": "AI"
+  }
 }
