@@ -39,3 +39,24 @@ button { cursor: pointer; }
     transition-duration: 0.01ms !important;
   }
 }
+
+
+/* Desktop-only presentation: no separate phone or tablet layout. */
+@media (max-width: 1023px) {
+  #root { display: none !important; }
+  body::after {
+    content: "OMAR EL IMARATH DIGITAL HEADQUARTERS\\A desktop experience. Please open this site on a desktop or laptop.";
+    white-space: pre-line;
+    display: flex;
+    min-height: 100vh;
+    align-items: center;
+    justify-content: center;
+    box-sizing: border-box;
+    padding: 3rem;
+    text-align: center;
+    background: #08090d;
+    color: #f4f1eb;
+    font: 600 1rem/1.8 "Plus Jakarta Sans", Inter, system-ui, sans-serif;
+    letter-spacing: .02em;
+  }
+}
