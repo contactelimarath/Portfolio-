@@ -45,7 +45,7 @@ About Omar El Imarath:
   4. AI & Intelligent Agents: Edge model deployment (Snapdragon NPU / MediaTek APU), Gemini 3.8/3.1 integration, prompt engineering, multi-turn reasoning pipelines, and contextual automated workflows.
 - Contact Details:
   - Email: contact.elimarath@gmail.com
-  - Domain / Security Hub: oeielite.dpdns.org
+  - Digital Studio: https://omarelimarath.contact-elimarath.workers.dev
   - LinkedIn: https://linkedin.com/in/omar-el-imarath
   - Status: Active Developer, open to cutting-edge contracts, security audits, and senior AI/mobile architecture roles.
 
@@ -112,7 +112,7 @@ app.post('/api/chat', async (req: Request, res: Response) => {
     } else if (query.includes('vpn') || query.includes('dns') || query.includes('security') || query.includes('oei')) {
       reply = "The 'OEI VPN & DNS Architecture' is Omar's sovereign privacy asset suite. It combines custom WireGuard kernel tunnels (ChaCha20-Poly1305), an anycast DNS-over-HTTPS resolver at oeielite.dpdns.org with ad/tracker sinkholing, and automated failover killswitch mechanics.";
     } else if (query.includes('contact') || query.includes('hire') || query.includes('email') || query.includes('reach')) {
-      reply = "You can contact Omar directly via email at contact.elimarath@gmail.com, access his custom portal at oeielite.dpdns.org, or connect via LinkedIn. He is currently marked as an Active Developer available for high-impact AI and mobile security initiatives.";
+      reply = "You can contact Omar directly via email at contact.elimarath@gmail.com, visit his digital studio at https://omarelimarath.contact-elimarath.workers.dev, or connect via LinkedIn. He is currently marked as an Active Developer available for high-impact AI and mobile security initiatives.";
     } else if (query.includes('stack') || query.includes('skill') || query.includes('tech') || query.includes('language')) {
       reply = "Omar specializes in Kotlin (Jetpack Compose, Coroutines, Flow), Android NDK/C++, Material 3 design systems, Hardware Keystore / Knox TEE, WireGuard protocol, DNS privacy (DoH/DoT), Node.js/TypeScript, and Gemini / Edge AI acceleration.";
     } else {
@@ -136,7 +136,7 @@ app.get('/api/metrics', (_req: Request, res: Response) => {
     securityScore: 99,
     activeStatus: 'Active Developer',
     email: 'contact.elimarath@gmail.com',
-    domain: 'oeielite.dpdns.org',
+    domain: 'omarelimarath.contact-elimarath.workers.dev',
     dnsPingMs: 14,
     lastAuditDate: '2026-11-01',
   });
