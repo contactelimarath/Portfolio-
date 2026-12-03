@@ -31,7 +31,7 @@ export const AiAssistantCard: React.FC = () => {
     {
       id: 'welcome-1',
       role: 'model',
-      text: "Hello! I am Omar's Portfolio AI Agent. I can answer questions about his Android Knox Passkey implementations (S24PasskeyScreen.kt), the sovereign OEI VPN & Anycast DNS architecture, his edge AI models, or how to collaborate directly.",
+      text: "Hello! I am AIDEN — Personal Trained AI Module. I can answer questions about his Android Knox Passkey implementations (S24PasskeyScreen.kt), the sovereign OEI VPN & Anycast DNS architecture, his edge AI models, or how to collaborate directly.",
       time: 'Just now',
     },
   ]);
@@ -178,14 +178,14 @@ export const AiAssistantCard: React.FC = () => {
                 <h3 className={`text-lg sm:text-xl font-bold tracking-tight ${
                   isAura ? 'text-slate-900' : 'text-white'
                 }`}>
-                  AI Portfolio Agent
+                  AIDEN Assistant
                 </h3>
                 <span className={`text-[10px] font-bold px-2.5 py-0.5 rounded-full border ${
                   isAura 
                     ? 'bg-gradient-to-r from-violet-100 to-indigo-100 text-indigo-800 border-indigo-200/80' 
                     : 'bg-rose-950/80 text-rose-300 border-rose-800/40'
                 }`}>
-                  Gemini 3.8 Intelligence
+                  Cloudflare Workers AI · GLM-4.7-Flash
                 </span>
               </div>
               <p className={`text-xs ${isAura ? 'text-slate-500' : 'text-rose-200/60'}`}>
@@ -298,7 +298,7 @@ export const AiAssistantCard: React.FC = () => {
             <span className={`text-[11px] font-mono mt-0.5 block ${
               isAura ? 'text-slate-500' : 'text-rose-300/70'
             }`}>
-              Omar's Neural Enclave • Fueled by Gemini 3.8
+              Omar's Digital Headquarters • AIDEN
             </span>
           </div>
         </div>
