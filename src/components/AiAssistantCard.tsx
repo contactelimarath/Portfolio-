@@ -111,7 +111,7 @@ export const AiAssistantCard: React.FC = () => {
       } else if (query.includes('lifecycle') || query.includes('timeline') || query.includes('phase')) {
         fallbackText = "Omar's security project lifecycle spans 6 hardened phases: Phase 01 (Threat Modeling), Phase 02 (Cryptographic Architecture), Phase 03 (Kernel Tunneling & DNS), Phase 04 (Compose UI & Credential Manager), Phase 05 (Fuzzing & Red-Team Pentesting), and Phase 06 (Continuous Remote Attestation). Check the timeline in the Showcase section!";
       } else if (query.includes('contact') || query.includes('email') || query.includes('hire')) {
-        fallbackText = "Reach out to Omar directly via email at contact.elimarath@gmail.com, or check out his custom domain at oeielite.dpdns.org and LinkedIn.";
+        fallbackText = "Reach out to Omar directly via email at contact.elimarath@gmail.com, or visit his digital studio at https://omarelimarath.contact-elimarath.workers.dev and LinkedIn.";
       }
 
       const modelReply: Message = {
