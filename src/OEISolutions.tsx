@@ -1,93 +1,96 @@
 import React from 'react';
-import { ArrowUpRight, Layers3, Palette, Code2, Mail, MapPin } from 'lucide-react';
+import { ArrowUpRight, ShieldCheck, Compass, BookOpen, Cpu, Layers3, Mail, Github, Linkedin, Terminal, Network, FileText, Search, CheckCircle2 } from 'lucide-react';
 
 const email = 'contact.elimarath@gmail.com';
-const address = 'Sri Lanka · Remote';
+const linkedin = 'https://www.linkedin.com/in/omar-el-imarath-943537194/';
+const github = 'https://github.com/contactelimarath';
 
-const nav = [
-  ['Home', '/'],
-  ['About', '/about'],
-  ['Services', '/services'],
-  ['Contact', '/contact'],
+const values = [
+  ['01','INTEGRITY','Maintain honesty, transparency, and consistency between words and actions.'],
+  ['02','DISCIPLINE','Apply structure, consistency, and accountability to work and personal development.'],
+  ['03','KNOWLEDGE','Remain committed to learning, understanding, questioning, and improving.'],
+  ['04','SELF-COMMAND','Take responsibility for personal decisions, conduct, and direction.'],
+  ['05','INDEPENDENCE','Develop the ability to think, build, and make informed decisions independently.'],
+  ['06','RESPECT','Treat people with dignity and expect professionalism and mutual accountability.'],
+  ['07','INNOVATION','Explore practical ideas and develop useful technological solutions.'],
+  ['08','RESPONSIBILITY','Accept ownership of decisions, obligations, and outcomes.'],
+  ['09','PERSEVERANCE','Continue meaningful work through setbacks while learning and correcting mistakes.'],
+  ['10','SERVICE','Use knowledge, resources, and capabilities to create constructive value.'],
+];
+
+const commitments = [
+  'Continuous learning and intellectual development',
+  'Personal accountability and ethical conduct',
+  'Responsible use of technology and information',
+  'Transparency about progress, limitations and outcomes',
+  'Development of practical capabilities',
+  'Protection of project integrity and confidential information',
+  'Continuous improvement through evidence and review',
+  'Building sustainable digital initiatives',
+];
+
+const responsibilities = [
+  { icon: Compass, title: 'Executive support', items: ['Organise operational priorities','Prepare structured reports','Support decision evaluation','Identify unresolved issues'] },
+  { icon: Layers3, title: 'Project operations', items: ['Structure project stages','Maintain documentation','Organise development priorities','Coordinate defined workflows'] },
+  { icon: Cpu, title: 'Technical operations', items: ['Discuss software architecture','Assist debugging and code review','Analyse technical errors','Review deployment and security procedures'] },
+  { icon: Search, title: 'Knowledge and research', items: ['Organise relevant knowledge','Compare technical approaches','Separate verified facts from assumptions','Support evidence-based decisions'] },
+  { icon: Network, title: 'Strategic assistance', items: ['Translate objectives into plans','Identify operational risks','Assess available options','Recommend practical next steps'] },
 ];
 
 function Header() {
-  return <header className="sticky top-0 z-40 border-b border-white/10 bg-[#08090d]/90 backdrop-blur-xl">
-    <div className="mx-auto flex max-w-7xl items-center justify-between px-5 py-4 sm:px-8">
-      <a href="/" className="flex items-center gap-3">
-        <span className="grid h-10 w-10 place-items-center rounded-xl bg-white font-black text-slate-950">OEI</span>
-        <span className="text-sm font-extrabold tracking-[.16em] text-white">OEI <span className="text-white">SOLUTIONS</span></span>
-      </a>
-      <nav className="hidden items-center gap-7 text-sm text-slate-300 md:flex">
-        {nav.map(([label, href]) => <a key={href} href={href} className="transition hover:text-white">{label}</a>)}
-        <a href="/studio" className="rounded-full bg-white px-5 py-2.5 font-bold text-slate-950 hover:bg-gray-200">Omar's Digital Studio <ArrowUpRight className="ml-1 inline h-4 w-4"/></a>
-      </nav>
-      <a href="/studio" className="rounded-full border border-white/40 px-4 py-2 text-xs font-bold text-gray-200 md:hidden">Digital Studio ↗</a>
-    </div>
-    <div className="flex justify-center gap-6 border-t border-white/5 px-4 py-2 text-xs text-slate-400 md:hidden">
-      {nav.map(([label, href]) => <a key={href} href={href}>{label}</a>)}
+  const nav = [['Home','#home'],['Founder','#founder'],['Vision & Mission','#direction'],['Core Values','#values'],['Commitments','#commitments'],['Digital Projects','#projects'],['Aiden','#aiden'],['Knowledge','#knowledge'],['Contact','#contact']];
+  return <header className="sticky top-0 z-40 border-b border-[#c7a76b]/20 bg-[#0b0c0f]/95 backdrop-blur-xl">
+    <div className="mx-auto flex max-w-[1500px] items-center justify-between gap-8 px-8 py-5">
+      <a href="#home" className="flex shrink-0 items-center gap-3"><span className="grid h-11 w-11 place-items-center border border-[#c7a76b]/60 text-sm font-black tracking-widest text-[#d8bd86]">OEI</span><span><span className="block text-[12px] font-bold tracking-[.2em] text-[#f4f0e8]">OMARELIMARATH</span><span className="mt-1 block text-[9px] tracking-[.28em] text-[#9d8a65]">DIGITAL HEADQUARTERS</span></span></a>
+      <nav className="flex items-center gap-5 text-[11px] font-medium text-[#c4c0b7]">{nav.map(([label,href])=><a key={href} href={href} className="whitespace-nowrap transition hover:text-[#e2c78f]">{label}</a>)}</nav>
+      <a href="#aiden" className="shrink-0 border border-[#c7a76b]/50 px-4 py-3 text-[10px] font-bold tracking-[.16em] text-[#e2c78f] transition hover:bg-[#c7a76b]/10">VIRTUAL EXECUTIVE OFFICE ↗</a>
     </div>
   </header>;
 }
 
-function Footer() {
-  return <footer className="border-t border-white/10 bg-[#07090e]">
-    <div className="mx-auto grid max-w-7xl gap-8 px-5 py-10 sm:px-8 md:grid-cols-2">
-      <div><p className="font-extrabold tracking-[.16em] text-white">OEI SOLUTIONS</p><p className="mt-3 max-w-md text-sm leading-7 text-slate-400">Digital, design and technical solutions shaped around clear requirements and practical outcomes.</p></div>
-      <div className="grid gap-3 text-sm text-slate-300 md:justify-self-end">
-        <a href={`mailto:${email}`} className="hover:text-white"><Mail className="mr-2 inline h-4 w-4"/>{email}</a>
-        
-        <span><MapPin className="mr-2 inline h-4 w-4"/>{address}</span>
-      </div>
-    </div>
-    <div className="border-t border-white/5 px-5 py-4 text-center text-[11px] text-slate-500">© {new Date().getFullYear()} OEI Solutions. <a href="/studio" className="ml-2 text-white hover:text-gray-100">Explore Omar El Imarath Digital Studio ↗</a></div>
-  </footer>;
+function Eyebrow({children}:{children:React.ReactNode}) {
+  return <p className="mb-5 text-[10px] font-bold tracking-[.28em] text-[#c7a76b]">{children}</p>;
+}
+function SectionTitle({kicker,title,copy}:{kicker:string,title:string,copy?:string}) {
+  return <div className="mb-12 max-w-3xl"><Eyebrow>{kicker}</Eyebrow><h2 className="text-4xl font-semibold leading-tight tracking-[-.04em] text-[#f1eee7]">{title}</h2>{copy&&<p className="mt-5 text-sm leading-8 text-[#a9a69e]">{copy}</p>}</div>;
 }
 
-const services = [
-  { icon: Layers3, title: 'Digital Solutions', text: 'Practical digital systems and online experiences designed around business requirements, usability and reliable delivery.' },
-  { icon: Palette, title: 'Design Solutions', text: 'Clear visual communication, brand presentation and interface design that make digital services easier to understand and use.' },
-  { icon: Code2, title: 'Technical Solutions', text: 'Technical implementation, system integration and structured problem-solving with attention to maintainability and security.' },
-];
-
 export default function OEISolutions() {
-  const path = window.location.pathname.replace(/\/$/, '') || '/';
-  const page = path === '/about' ? 'about' : path === '/services' ? 'services' : path === '/contact' ? 'contact' : 'home';
-  const title = page === 'about' ? 'About OEI Solutions' : page === 'services' ? 'Services' : page === 'contact' ? 'Contact OEI Solutions' : 'Digital solutions. Clear direction.';
-
-  return <div className="min-h-screen bg-[#08090d] text-slate-100">
+  return <div className="min-h-screen bg-[#0b0c0f] text-[#eeeae1]">
     <Header/>
     <main>
-      <section className="relative isolate overflow-hidden border-b border-white/10">
-        <div className="absolute -right-24 -top-32 -z-10 h-[30rem] w-[30rem] rounded-full bg-white/5 blur-[110px]"/>
-        <div className="mx-auto max-w-7xl px-5 py-20 sm:px-8 sm:py-28">
-          <p className="mb-5 text-xs font-bold tracking-[.24em] text-white">OEI SOLUTIONS · SRI LANKA</p>
-          <h1 className="max-w-4xl text-5xl font-semibold leading-[1.02] tracking-[-.055em] sm:text-7xl">{page === 'home' ? <>Digital solutions.<br/><span className="text-white">Clear direction.</span></> : title}</h1>
-          <p className="mt-7 max-w-2xl text-base leading-8 text-slate-300 sm:text-lg">
-            {page === 'about' ? 'OEI Solutions brings digital, design and technical thinking together to help turn requirements into useful outcomes.' :
-             page === 'services' ? 'Explore our three core service areas: digital solutions, design solutions and technical solutions.' :
-             page === 'contact' ? 'Tell us what you are trying to build, improve or solve. Use the contact details below to start a conversation.' :
-             'We help shape ideas into practical digital experiences through thoughtful design, technical execution and a focus on what works.'}
-          </p>
-          <div className="mt-9 flex flex-wrap gap-3">
-            <a href="/services" className="rounded-full bg-white px-6 py-3.5 text-sm font-extrabold text-slate-950 hover:bg-gray-200">Explore services <ArrowUpRight className="ml-2 inline h-4 w-4"/></a>
-            <a href="/contact" className="rounded-full border border-white/20 px-6 py-3.5 text-sm font-bold text-white hover:border-white/60">Contact us</a>
-          </div>
+      <section id="home" className="relative overflow-hidden border-b border-white/10">
+        <div className="pointer-events-none absolute -right-20 top-0 h-[600px] w-[600px] rounded-full border border-[#c7a76b]/10"/><div className="pointer-events-none absolute right-20 top-20 h-[420px] w-[420px] rounded-full border border-[#c7a76b]/10"/>
+        <div className="mx-auto grid max-w-[1500px] grid-cols-[1.05fr_.95fr] items-center gap-20 px-12 py-28">
+          <div><Eyebrow>FOUNDER-LED DIGITAL ENVIRONMENT · ESTABLISHED DIRECTION</Eyebrow><p className="mb-5 text-xs tracking-[.25em] text-[#9b988f]">OMARELIMARATH.COM</p><h1 className="max-w-3xl text-7xl font-semibold leading-[1.02] tracking-[-.065em] text-[#f5f1e8]">A digital headquarters<br/><span className="font-serif font-normal italic text-[#d0b77f]">built with intent.</span></h1><p className="mt-8 max-w-2xl text-base leading-8 text-[#aaa69c]">A founder-led environment for personal identity, strategic direction, technological development, knowledge and responsible digital operations.</p><div className="mt-10 flex items-center gap-4"><a href="#founder" className="bg-[#c7a76b] px-7 py-4 text-[11px] font-bold tracking-[.14em] text-[#14120e] hover:bg-[#dcc18b]">EXPLORE THE FOUNDER <ArrowUpRight className="ml-3 inline h-4 w-4"/></a><a href="#aiden" className="border border-white/20 px-7 py-4 text-[11px] font-bold tracking-[.14em] text-[#e7e1d5] hover:border-[#c7a76b]/60">AIDEN EXECUTIVE OFFICE</a></div><div className="mt-16 grid max-w-xl grid-cols-3 border-t border-white/10 pt-7"><div><p className="text-[9px] tracking-[.18em] text-[#88857e]">AUTHORITY</p><p className="mt-2 text-sm text-[#e5d7b8]">Founder-led</p></div><div><p className="text-[9px] tracking-[.18em] text-[#88857e]">OPERATIONS</p><p className="mt-2 text-sm text-[#e5d7b8]">AI-assisted</p></div><div><p className="text-[9px] tracking-[.18em] text-[#88857e]">PRINCIPLE</p><p className="mt-2 text-sm text-[#e5d7b8]">Verify first</p></div></div></div>
+          <div className="relative mx-auto w-full max-w-[520px]"><div className="aspect-[4/5] overflow-hidden border border-[#c7a76b]/30 bg-[#15171b]"><div className="flex h-full flex-col items-center justify-center bg-[radial-gradient(ellipse_at_center,_#29251e_0%,_#15171b_62%,_#0b0c0f_100%)] p-12 text-center"><div className="grid h-36 w-36 place-items-center rounded-full border border-[#c7a76b]/40 text-4xl font-serif text-[#d4bd8d]">OEI</div><p className="mt-10 text-[10px] tracking-[.35em] text-[#c7a76b]">FOUNDER & PRINCIPAL</p><h2 className="mt-4 text-3xl font-semibold tracking-[-.03em]">Omar El Imarath</h2><p className="mt-4 max-w-xs text-xs leading-7 text-[#aaa69c]">Independent thinking. Continuous learning. Building useful systems.</p></div></div><div className="absolute -bottom-6 -left-8 border border-[#c7a76b]/40 bg-[#111318] px-6 py-5"><p className="text-[9px] tracking-[.22em] text-[#9b8a68]">PRINCIPAL AUTHORITY</p><p className="mt-2 text-sm font-semibold">Omar El Imarath</p></div></div>
         </div>
       </section>
 
-      {page === 'home' && <section className="mx-auto max-w-7xl px-5 py-16 sm:px-8 sm:py-20">
-        <div className="mb-10 flex flex-wrap items-end justify-between gap-4"><div><p className="text-xs font-bold tracking-[.2em] text-white">WHAT WE DO</p><h2 className="mt-3 text-3xl font-semibold tracking-tight sm:text-4xl">Three connected disciplines</h2></div><a href="/services" className="text-sm font-bold text-white hover:text-gray-100">All services ↗</a></div>
-        <div className="grid gap-4 md:grid-cols-3">{services.map(({icon:Icon,title,text}) => <article key={title} className="rounded-3xl border border-white/10 bg-white/[.035] p-7"><Icon className="h-7 w-7 text-white"/><h3 className="mt-7 text-xl font-semibold">{title}</h3><p className="mt-3 text-sm leading-7 text-slate-400">{text}</p></article>)}</div>
-        <div className="mt-8 rounded-3xl border border-white/20 bg-white/[.06] p-8 sm:p-10"><p className="text-xs font-bold tracking-[.2em] text-white">A PERSONAL VIEW</p><h2 className="mt-3 text-3xl font-semibold">Meet the builder behind the work.</h2><p className="mt-3 max-w-2xl text-sm leading-7 text-slate-300">Explore Omar El Imarath's technical interests, portfolio projects and approach to engineering, security and applied AI.</p><a href="/studio" className="mt-6 inline-flex items-center rounded-full bg-white px-5 py-3 text-sm font-extrabold text-slate-950 hover:bg-gray-200">Enter Omar's Digital Studio <ArrowUpRight className="ml-2 h-4 w-4"/></a></div>
-      </section>}
+      <section id="founder" className="mx-auto grid max-w-[1400px] grid-cols-[.7fr_1.3fr] gap-24 px-12 py-28"><div><Eyebrow>01 / ABOUT THE FOUNDER</Eyebrow><h2 className="text-5xl font-semibold leading-[1.05] tracking-[-.05em]">A commitment<br/>to <span className="font-serif italic font-normal text-[#d0b77f]">becoming.</span></h2><p className="mt-8 text-xs leading-7 text-[#8e8b83]">FOUNDER & PRINCIPAL<br/>OMARELIMARATH DIGITAL HEADQUARTERS</p></div><div className="max-w-3xl"><p className="text-xl leading-9 text-[#e5e0d5]">Omar El Imarath is an independent-minded founder committed to continuous learning, self-development, discipline and the practical application of technology.</p><p className="mt-7 text-sm leading-8 text-[#aaa69c]">His approach is shaped by learning through experience, questioning assumptions and taking responsibility for decisions. He is interested in digital infrastructure, software, system design and the development of useful initiatives that address real needs.</p><p className="mt-6 text-sm leading-8 text-[#aaa69c]">Rather than treating ideas as finished outcomes, he approaches them as work to be structured, tested and improved. His long-term direction is entrepreneurial: developing independent capabilities, building reliable systems and creating meaningful, sustainable work grounded in integrity and self-command.</p><p className="mt-6 text-xs leading-7 text-[#7e7b74]">This biography describes personal direction and philosophy. It does not claim professional qualifications, awards or achievements not independently established.</p></div></section>
 
-      {page === 'about' && <section className="mx-auto max-w-7xl px-5 py-16 sm:px-8 sm:py-20"><div className="max-w-3xl rounded-3xl border border-white/10 bg-white/[.035] p-8 sm:p-10"><h2 className="text-2xl font-semibold">Our approach</h2><p className="mt-5 text-sm leading-8 text-slate-300">We start by understanding the objective, clarify the constraints, select an appropriate approach and focus on delivery that can be maintained and improved. Good work should be understandable, useful and accountable.</p><p className="mt-4 text-sm leading-8 text-slate-400">OEI Solutions connects digital services, design and technical execution in one practical service framework.</p></div></section>}
+      <section id="direction" className="border-y border-white/10 bg-[#101217]"><div className="mx-auto grid max-w-[1400px] grid-cols-2 gap-20 px-12 py-24"><div><Eyebrow>02 / MY VISION</Eyebrow><h2 className="text-4xl font-semibold tracking-[-.04em]">Build what creates<br/><span className="font-serif italic font-normal text-[#d0b77f]">lasting value.</span></h2><p className="mt-7 max-w-xl text-sm leading-8 text-[#aaa69c]">Establish a long-term direction focused on independent capabilities, useful technologies, meaningful digital infrastructure, knowledge and responsible innovation. The vision is a guiding direction—not a claim that every objective has already been achieved.</p><div className="mt-8 flex flex-wrap gap-2">{['Independent thinking','Technological advancement','Sustainable development','Knowledge acquisition','Responsible innovation'].map(x=><span key={x} className="border border-white/10 px-3 py-2 text-[10px] text-[#c9c3b7]">{x}</span>)}</div></div><div><Eyebrow>03 / MY MISSION</Eyebrow><h2 className="text-4xl font-semibold tracking-[-.04em]">Turn knowledge<br/>into <span className="font-serif italic font-normal text-[#d0b77f]">capability.</span></h2><ul className="mt-7 space-y-4 text-sm text-[#c9c4b9]">{['Develop knowledge into practical capabilities.','Transform ideas into structured projects.','Build reliable digital systems.','Apply discipline and accountability to daily decisions.','Use technology responsibly to solve real problems.','Create opportunities through learning and meaningful work.'].map(x=><li key={x} className="flex gap-3"><span className="text-[#c7a76b]">—</span>{x}</li>)}</ul></div></div></section>
 
-      {page === 'services' && <section className="mx-auto max-w-7xl px-5 py-16 sm:px-8 sm:py-20"><div className="grid gap-4 md:grid-cols-3">{services.map(({icon:Icon,title,text}) => <article key={title} className="rounded-3xl border border-white/10 bg-white/[.035] p-7"><Icon className="h-7 w-7 text-white"/><h2 className="mt-7 text-xl font-semibold">{title}</h2><p className="mt-3 text-sm leading-7 text-slate-400">{text}</p></article>)}</div></section>}
+      <section id="values" className="mx-auto max-w-[1400px] px-12 py-28"><SectionTitle kicker="04 / CORE VALUES" title="Principles that govern the work." copy="These values define the standards by which decisions, conduct and project work are intended to be assessed."/><div className="grid grid-cols-2 gap-x-16">{values.map(([n,t,d])=><article key={n} className="grid grid-cols-[52px_1fr] gap-5 border-t border-white/10 py-7"><span className="text-sm text-[#c7a76b]">{n}</span><div><h3 className="text-xs font-bold tracking-[.2em] text-[#e8dfcc]">{t}</h3><p className="mt-3 max-w-lg text-sm leading-7 text-[#9f9b92]">{d}</p></div></article>)}</div></section>
 
-      {page === 'contact' && <section className="mx-auto grid max-w-7xl gap-5 px-5 py-16 sm:px-8 sm:py-20 md:grid-cols-2"><div className="rounded-3xl border border-white/10 bg-white/[.035] p-8"><h2 className="text-2xl font-semibold">Start a conversation</h2><p className="mt-3 text-sm leading-7 text-slate-400">For enquiries about digital, design or technical work, contact OEI Solutions directly.</p><a href={`mailto:${email}?subject=OEI%20Solutions%20enquiry`} className="mt-7 inline-flex items-center rounded-full bg-white px-5 py-3 text-sm font-extrabold text-slate-950">Email OEI Solutions <ArrowUpRight className="ml-2 h-4 w-4"/></a></div><div className="rounded-3xl border border-white/10 bg-white/[.035] p-8"><div className="space-y-5 text-sm text-slate-300"><p><Mail className="mr-3 inline h-5 w-5 text-white"/>{email}</p><p><MapPin className="mr-3 inline h-5 w-5 text-white"/>{address}</p></div></div></section>}
+      <section id="commitments" className="border-y border-white/10 bg-[#101217]"><div className="mx-auto grid max-w-[1400px] grid-cols-[.8fr_1.2fr] gap-24 px-12 py-24"><div><Eyebrow>05 / MY COMMITMENTS</Eyebrow><h2 className="text-4xl font-semibold leading-tight">Standards for<br/><span className="font-serif italic font-normal text-[#d0b77f]">continuous work.</span></h2><p className="mt-6 text-sm leading-8 text-[#9f9b92]">Personal commitments, not external certifications or legal guarantees.</p></div><div className="grid grid-cols-2 gap-4">{commitments.map((x,i)=><div key={x} className="flex gap-4 border border-white/10 bg-white/[.02] p-5"><span className="text-xs text-[#c7a76b]">0{i+1}</span><p className="text-sm leading-7 text-[#d0cbc0]">{x}</p></div>)}</div></div></section>
+
+      <section className="mx-auto max-w-[1400px] px-12 py-24"><Eyebrow>06 / GUIDING PHILOSOPHY</Eyebrow><div className="grid grid-cols-2 gap-6">{['My richness is life, not money.','My greatest authority is self-command.','My identity is not something I announce to the world. It is something my decisions demonstrate over time.','Understand before analysing. Analyse the facts before judging.'].map((q,i)=><blockquote key={q} className="border-l border-[#c7a76b] bg-[#121419] px-8 py-8 text-xl leading-9 text-[#e5dfd2]"><span className="mb-4 block text-xs text-[#c7a76b]">0{i+1}</span>“{q}”</blockquote>)}</div></section>
+
+      <section id="projects" className="border-y border-white/10 bg-[#101217]"><div className="mx-auto max-w-[1400px] px-12 py-24"><SectionTitle kicker="07 / DIGITAL PROJECTS" title="Development with purpose." copy="A working area for digital initiatives, technical exploration and documented progress. Project descriptions are intentionally limited to known scope; no completion or performance claims are implied."/><div className="grid grid-cols-3 gap-5"><article className="border border-white/10 bg-[#151820] p-7"><Terminal className="h-6 w-6 text-[#c7a76b]"/><p className="mt-8 text-[9px] tracking-[.2em] text-[#8e8b83]">MOBILE / PRIVACY</p><h3 className="mt-3 text-xl">OEI-VPN</h3><p className="mt-3 text-sm leading-7 text-[#9f9b92]">A project exploring an Android VPN client interface and privacy-focused network architecture. Development status should be verified against its repository.</p></article><article className="border border-white/10 bg-[#151820] p-7"><Layers3 className="h-6 w-6 text-[#c7a76b]"/><p className="mt-8 text-[9px] tracking-[.2em] text-[#8e8b83]">WEB / INFRASTRUCTURE</p><h3 className="mt-3 text-xl">Digital Headquarters</h3><p className="mt-3 text-sm leading-7 text-[#9f9b92]">A founder-led digital platform for identity, project information, knowledge and operational assistance.</p></article><article className="border border-white/10 bg-[#151820] p-7"><BookOpen className="h-6 w-6 text-[#c7a76b]"/><p className="mt-8 text-[9px] tracking-[.2em] text-[#8e8b83]">RESEARCH / LEARNING</p><h3 className="mt-3 text-xl">Knowledge Development</h3><p className="mt-3 text-sm leading-7 text-[#9f9b92]">An evolving area for technical research, structured learning and practical experimentation.</p></article></div></div></section>
+
+      <section id="aiden" className="mx-auto max-w-[1400px] px-12 py-28"><div className="flex items-end justify-between gap-10"><div><Eyebrow>08 / AIDEN — VIRTUAL EXECUTIVE OFFICE</Eyebrow><h2 className="text-5xl font-semibold tracking-[-.05em]">Operational intelligence.<br/><span className="font-serif italic font-normal text-[#d0b77f]">Founder authority.</span></h2></div><div className="border border-[#c7a76b]/40 px-5 py-4 text-right"><p className="text-[9px] tracking-[.2em] text-[#a58d5e]">SYSTEM CLASSIFICATION</p><p className="mt-2 text-xs text-[#e7dcc4]">FOUNDER-CONFIGURED AI MODULE</p></div></div>
+        <p className="mt-9 max-w-4xl text-base leading-8 text-[#aaa69c]">Aiden is the dedicated AI-powered operational assistant of the OMARELIMARATH Digital Headquarters. Configured to support the founder's strategic direction, technical development, project coordination, research, documentation, and operational decision-making, Aiden functions as a centralised digital executive support system under the authority of the founder.</p>
+        <div className="mt-12 grid grid-cols-[.85fr_1.15fr] gap-8"><div className="border border-[#c7a76b]/30 bg-[#121419] p-8"><div className="flex items-center gap-4"><div className="grid h-14 w-14 place-items-center border border-[#c7a76b]/50 text-xl font-serif text-[#d0b77f]">A</div><div><h3 className="text-2xl font-semibold">AIDEN</h3><p className="mt-1 text-[9px] tracking-[.2em] text-[#c7a76b]">CHIEF OPERATIONAL OFFICER (VIRTUAL)</p></div></div><p className="mt-8 text-sm leading-8 text-[#aaa69c]">Founder-configured AI Operational Assistant. Aiden is not a human employee, legally appointed corporate director, independent executive or AI teacher.</p><div className="mt-8 space-y-4 border-t border-white/10 pt-6 text-xs"><p><span className="text-[#88857e]">ORGANISATION</span><br/><span className="mt-1 inline-block text-[#e4dece]">OMARELIMARATH Digital Headquarters</span></p><p><span className="text-[#88857e]">REPORTING AUTHORITY</span><br/><span className="mt-1 inline-block text-[#e4dece]">Founder & Principal</span></p><p><span className="text-[#88857e]">AUTHORITY</span><br/><span className="mt-1 inline-block text-[#e4dece]">Advisory and delegated operational assistance</span></p></div></div>
+          <div className="grid grid-cols-2 gap-4">{responsibilities.map(({icon:Icon,title,items})=><article key={title} className="border border-white/10 bg-[#121419] p-6"><Icon className="h-5 w-5 text-[#c7a76b]"/><h3 className="mt-4 text-sm font-semibold text-[#e9e2d4]">{title}</h3><ul className="mt-4 space-y-2">{items.map(x=><li key={x} className="text-xs leading-6 text-[#99958c]">— {x}</li>)}</ul></article>)}</div></div>
+        <div className="mt-8 border border-white/10 bg-[#121419] p-8"><div className="flex items-center justify-between"><h3 className="text-sm font-bold tracking-[.18em] text-[#e5dcc9]">OPERATING AUTHORITY & CONTROL</h3><ShieldCheck className="h-5 w-5 text-[#c7a76b]"/></div><div className="mt-6 grid grid-cols-4 gap-5">{['Founder authority','Project security','Verified information','Operational accuracy','Responsible execution','Transparent reporting','Continuous improvement'].map((x,i)=><div key={x} className="border-t border-[#c7a76b]/40 pt-3"><p className="text-[9px] text-[#c7a76b]">0{i+1}</p><p className="mt-2 text-xs text-[#c9c3b7]">{x}</p></div>)}</div><p className="mt-7 border-t border-white/10 pt-5 text-xs leading-7 text-[#969188]">Aiden may recommend actions but does not independently approve consequential external, financial or infrastructure changes. Connected-system status and live operational data are not represented here.</p></div>
+        <div className="mt-7 flex items-center gap-4 border border-white/10 px-6 py-5"><CheckCircle2 className="h-5 w-5 shrink-0 text-[#c7a76b]"/><p className="text-xs leading-6 text-[#aaa69c]">Operating relationship: Omar El Imarath establishes direction and retains decision-making authority. Aiden provides structured assistance under founder direction. Digital operations remain subject to human approval.</p></div>
+      </section>
+
+      <section id="knowledge" className="border-y border-white/10 bg-[#101217]"><div className="mx-auto grid max-w-[1400px] grid-cols-[.7fr_1.3fr] gap-20 px-12 py-20"><div><Eyebrow>09 / KNOWLEDGE</Eyebrow><h2 className="text-4xl font-semibold">Learn. Question.<br/><span className="font-serif italic font-normal text-[#d0b77f]">Apply.</span></h2></div><div><p className="text-base leading-8 text-[#d8d2c6]">Knowledge is treated as an active process: gather information, examine its source, distinguish evidence from assumption and translate useful understanding into practical work.</p><div className="mt-8 grid grid-cols-3 gap-4">{[['RESEARCH','Source-aware inquiry'],['DOCUMENTATION','Structured knowledge'],['APPLICATION','Practical experimentation']].map(([a,b])=><div key={a} className="border-t border-[#c7a76b]/40 pt-4"><p className="text-[9px] tracking-[.2em] text-[#c7a76b]">{a}</p><p className="mt-2 text-sm text-[#d0cbc0]">{b}</p></div>)}</div></div></div></section>
+
+      <section id="contact" className="mx-auto max-w-[1400px] px-12 py-24"><div className="flex items-end justify-between border border-[#c7a76b]/30 bg-[#121419] p-12"><div><Eyebrow>10 / OFFICIAL CONTACT</Eyebrow><h2 className="text-4xl font-semibold">Correspondence with<br/><span className="font-serif italic font-normal text-[#d0b77f]">purpose and clarity.</span></h2><p className="mt-5 text-sm text-[#9f9b92]">For project enquiries, technical discussions and professional correspondence.</p></div><div className="flex flex-col gap-4"><a href={`mailto:${email}`} className="bg-[#c7a76b] px-7 py-4 text-center text-xs font-bold tracking-[.12em] text-[#17140e]">CONTACT THE FOUNDER <ArrowUpRight className="ml-2 inline h-4 w-4"/></a><a href={linkedin} target="_blank" rel="noreferrer" className="border border-white/20 px-7 py-4 text-center text-xs text-[#e1d9c9]">LINKEDIN ↗</a><a href={github} target="_blank" rel="noreferrer" className="border border-white/20 px-7 py-4 text-center text-xs text-[#e1d9c9]">GITHUB ↗</a></div></div></section>
     </main>
-    <Footer/>
+    <footer className="border-t border-white/10 px-12 py-8"><div className="mx-auto flex max-w-[1400px] items-center justify-between text-[9px] tracking-[.18em] text-[#77746d]"><span>© {new Date().getFullYear()} OMARELIMARATH · DIGITAL HEADQUARTERS</span><span>FOUNDER & PRINCIPAL — OMAR EL IMARATH</span></div></footer>
   </div>;
 }
