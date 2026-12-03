@@ -45,7 +45,7 @@ button { cursor: pointer; }
 @media (max-width: 1023px) {
   #root { display: none !important; }
   body::after {
-    content: "OMAR EL IMARATH DIGITAL HEADQUARTERS\\A desktop experience. Please open this site on a desktop or laptop.";
+    content: "OMAR EL IMARATH DIGITAL HEADQUARTERS — Desktop experience. Please open this site on a desktop or laptop.";
     white-space: pre-line;
     display: flex;
     min-height: 100vh;
