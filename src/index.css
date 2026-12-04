@@ -40,48 +40,27 @@ button { cursor: pointer; }
   }
 }
 
-/* Responsive layout: preserve the full site on phones and tablets. */
+/*
+ * Responsive layout: preserve the full site on phones and tablets.
+ *
+ * Only the flagship Digital Headquarters lives on the root route, and its
+ * header is the one carrying `nav[aria-label="Main navigation"]`, so the header
+ * rules below are scoped to that header instead of every <header> in the app.
+ *
+ * The inline navigation is shown from the xl breakpoint up and the menu button
+ * covers everything below it, so navigation is reachable at every width from
+ * 320px. The old rule that hid the inline nav below 1280px while the menu
+ * button was already hidden has been removed.
+ */
 @media (max-width: 1023px) {
   #root { display: block !important; }
   body::after { content: none !important; display: none !important; }
 
-  header > div {
-    display: flex !important;
-    flex-wrap: wrap !important;
-    gap: 12px !important;
-    padding: 14px 24px !important;
-  }
-  header > div > nav {
-    order: 3;
-    flex: 1 0 100%;
-    min-width: 0;
-    display: flex !important;
-    flex-wrap: nowrap !important;
-    gap: 18px !important;
-    overflow-x: auto;
-    padding: 8px 0 5px;
-    scrollbar-width: thin;
-  }
-  header > div > nav a { flex: 0 0 auto; }
-  header > div > a:last-child {
-    margin-left: auto;
-    padding: 10px 12px !important;
-    font-size: 9px !important;
+  header > div:has(> nav[aria-label="Main navigation"]) {
+    padding: 14px 20px !important;
   }
 
-  #home > div.mx-auto {
-    grid-template-columns: minmax(0, 1fr) !important;
-    gap: 48px !important;
-    padding: 72px 28px !important;
-  }
-  #home h1 { font-size: clamp(2.8rem, 8vw, 5.2rem) !important; }
-  #home > div.mx-auto > div:last-child {
-    width: 100%;
-    max-width: 460px;
-    margin-inline: auto;
-  }
-
-  #founder {
+  #biography > div {
     grid-template-columns: minmax(0, 1fr) !important;
     gap: 28px !important;
     padding: 64px 28px !important;
@@ -97,37 +76,9 @@ button { cursor: pointer; }
     gap: 0 !important;
   }
   #commitments > div {
-    grid-template-columns: minmax(0, 1fr) !important;
-    gap: 32px !important;
     padding: 64px 28px !important;
   }
-  section:has(blockquote) { padding: 64px 28px !important; }
-  section:has(blockquote) > div {
-    grid-template-columns: minmax(0, 1fr) !important;
-    gap: 16px !important;
-  }
-
-  #projects > div { padding: 64px 28px !important; }
-  #projects .grid.grid-cols-3 {
-    grid-template-columns: minmax(0, 1fr) !important;
-  }
-
-  #aiden { padding: 64px 28px !important; }
-  #aiden > div:first-of-type {
-    align-items: flex-start !important;
-    flex-direction: column !important;
-    gap: 24px !important;
-  }
-  #aiden > div:nth-of-type(2) {
-    grid-template-columns: minmax(0, 1fr) !important;
-    gap: 24px !important;
-  }
-  #aiden > div:nth-of-type(2) > div:last-child {
-    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
-  }
-  #aiden > div:nth-of-type(3) > div:last-child {
-    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
-  }
+  #solutions > div:last-child { gap: 12px !important; }
 
   #knowledge > div {
     grid-template-columns: minmax(0, 1fr) !important;
@@ -152,63 +103,31 @@ button { cursor: pointer; }
   }
 
   footer { padding: 24px 28px !important; }
-  footer > div {
-    flex-wrap: wrap !important;
-    gap: 12px !important;
-  }
 }
 
 @media (max-width: 540px) {
-  header > div { padding: 12px 16px !important; }
-  header > div > a:last-child { display: none !important; }
-  header > div > nav { gap: 15px !important; font-size: 10px !important; }
+  header > div:has(> nav[aria-label="Main navigation"]) { padding: 12px 16px !important; }
 
-  #home > div.mx-auto { padding: 56px 18px !important; gap: 38px !important; }
-  #home h1 { font-size: clamp(2.65rem, 11.5vw, 4rem) !important; }
-  #home .grid.max-w-xl { grid-template-columns: repeat(3, minmax(0, 1fr)) !important; }
-  #home > div.mx-auto > div:last-child > div:last-child { left: 0 !important; }
-
-  #founder,
+  #biography > div,
   #direction > div,
   #values,
   #commitments > div,
-  section:has(blockquote),
-  #projects > div,
-  #aiden,
   #knowledge > div,
   #contact {
     padding-left: 18px !important;
     padding-right: 18px !important;
   }
-  #founder,
+  #biography > div,
   #direction > div,
   #commitments > div,
   #knowledge > div { padding-top: 52px !important; padding-bottom: 52px !important; }
 
-  #founder h2,
+  #biography h2,
   #contact h2 { font-size: clamp(2rem, 9vw, 3rem) !important; }
   #direction h2 { font-size: clamp(1.9rem, 8vw, 2.5rem) !important; }
   #values > div:last-child { grid-template-columns: minmax(0, 1fr) !important; }
   #values { padding-top: 52px !important; padding-bottom: 52px !important; }
 
-  #aiden > div:nth-of-type(2) > div:last-child,
-  #aiden > div:nth-of-type(3) > div:last-child,
-  #knowledge > div > div:last-child > div {
-    grid-template-columns: minmax(0, 1fr) !important;
-  }
-  #aiden > div:nth-of-type(3) { padding: 20px !important; }
-  #aiden > div:nth-of-type(4) { align-items: flex-start !important; }
-
-  section:has(blockquote) blockquote {
-    padding: 22px !important;
-    font-size: 1.05rem !important;
-    line-height: 1.7 !important;
-  }
   #contact > div { padding: 22px !important; }
   footer { padding: 22px 18px !important; }
 }
-
-
-
-/* Headquarters navigation: prevent legacy portfolio breakpoints from exposing desktop links on small screens. */
-@media (max-width: 1279px) { header nav[aria-label="Main navigation"] { display: none !important; } }

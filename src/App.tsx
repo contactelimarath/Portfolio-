@@ -37,13 +37,7 @@ const projects = [
     description: 'A privacy-focused network architecture study covering WireGuard tunnels, encrypted DNS and resilient connectivity.',
     tags: ['WireGuard', 'DoH / DoT', 'Networking']
   },
-  {
-    number: '03',
-    category: 'OPERATIONAL SYSTEMS',
-    title: 'Aiden Operational Assistant',
-    description: 'A founder-configured operational support concept for planning, technical documentation, project coordination and structured analysis.',
-    tags: ['Operations', 'Documentation', 'Coordination']
-  }
+
 ];
 
 const capabilities = [
@@ -61,7 +55,7 @@ function PortfolioStudio() {
   const [activePhoto, setActivePhoto] = useState(0);
   const [apiState, setApiState] = useState<'checking' | 'online' | 'offline'>('checking');
   const [messages, setMessages] = useState<ChatMessage[]>([
-    { role: 'model', text: "Welcome to Omar El Imarath's Digital Headquarters. I am Aiden Operational Assistant. I support project information, technical documentation, research and operational coordination under the founder's authority." }
+    { role: 'model', text: "Welcome to Omar El Imarath's Digital Headquarters. I am Aiden, Omar's virtual assistant. I can answer questions about Omar's biography, vision, mission, values, commitments, projects and contact details." }
   ]);
   const [draft, setDraft] = useState('');
   const [sending, setSending] = useState(false);
@@ -190,7 +184,7 @@ function PortfolioStudio() {
                 EXPLORE THE WORK <ArrowDown className="ml-3 inline h-4 w-4 transition group-hover:translate-y-1" />
               </button>
               <button onClick={() => setChatOpen(true)} className="flex items-center gap-2 rounded-full border border-white/20 px-6 py-4 text-xs font-bold text-white transition hover:border-white/60 hover:bg-white/[.05]">
-                <MessageCircle size={15} /> CONTACT AIDEN
+                <MessageCircle size={15} /> CHAT WITH AIDEN
               </button>
             </div>
 
@@ -321,7 +315,7 @@ function PortfolioStudio() {
             <div className="flex items-center justify-between bg-[#f1f1f1] px-5 py-4 text-[#10120c]">
               <div className="flex items-center gap-3">
                 <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#10120c] text-[#f1f1f1]"><Sparkles size={18} /></div>
-                <div><p className="text-sm font-bold">AIDEN OPERATIONAL ASSISTANT</p><p className="mt-0.5 text-[10px] text-[#555555]">Founder-configured operational assistant</p></div>
+                <div><p className="text-sm font-bold">AIDEN</p><p className="mt-0.5 text-[10px] text-[#555555]">Omar’s virtual assistant</p></div>
               </div>
               <button onClick={() => setChatOpen(false)} className="rounded-full p-2 hover:bg-black/10" aria-label="Close assistant"><X size={18} /></button>
             </div>

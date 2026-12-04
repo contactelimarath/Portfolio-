@@ -6,7 +6,7 @@ export type AidenMessage = { role: 'user' | 'model'; text: string };
 const GREETING: AidenMessage = {
   role: 'model',
   text:
-    "Welcome to Omar El Imarath's Digital Headquarters. I'm AIDEN, the founder-configured operational assistant. I can explain the portfolio, route a question to the right specialist, outline a workflow, or prepare a contact draft for you to send. I can never send email or take action on the founder's behalf.",
+    "Welcome to Omar El Imarath's Digital Headquarters. I'm Aiden, Omar's virtual assistant. I can answer questions about Omar's biography, vision, mission, values, commitments, digital projects and contact details.",
 };
 
 const MAX_LENGTH = 4000;
@@ -14,7 +14,7 @@ const HISTORY_TURNS = 8;
 const COUNTER_THRESHOLD = 3200;
 
 /**
- * AIDEN — live operational assistant panel.
+ * Aiden — website virtual assistant chat.
  *
  * Posts to the existing /api/chat contract (Cloudflare Worker parity):
  * { message, history: [{ role, text }] } -> { reply }.
@@ -97,7 +97,7 @@ export default function AidenChat({ className = '' }: { className?: string }) {
   const statusLabel = pending ? 'RESPONDING' : error ? 'CONNECTION LOST' : 'READY';
 
   return (
-    <section className={'border border-white/20 bg-[#101216] ' + className} aria-label="AIDEN operational assistant">
+    <section className={'border border-white/20 bg-[#101216] ' + className} aria-label="Aiden virtual assistant">
       <header className="flex items-center justify-between gap-3 border-b border-white/20 bg-[#0d0f12] px-4 py-3">
         <div className="flex min-w-0 items-center gap-3">
           <span className="grid h-8 w-8 shrink-0 place-items-center border border-[#c7a76b]/50 text-[#c7a76b]" aria-hidden="true">
@@ -105,7 +105,7 @@ export default function AidenChat({ className = '' }: { className?: string }) {
           </span>
           <div className="min-w-0">
             <p className="font-serif text-sm leading-tight text-[#f2f0eb]">AIDEN</p>
-            <p className="mt-1 text-[8px] tracking-[.18em] text-[#8e8a80]">FOUNDER-CONFIGURED OPERATIONAL ASSISTANT</p>
+            <p className="mt-1 text-[8px] tracking-[.18em] text-[#8e8a80]">OMAR'S VIRTUAL ASSISTANT</p>
           </div>
         </div>
         <p className="shrink-0 text-[9px] tracking-[.16em] text-[#c7a76b]">{statusLabel}</p>
@@ -187,7 +187,7 @@ export default function AidenChat({ className = '' }: { className?: string }) {
             onChange={(event) => setDraft(event.target.value)}
             maxLength={MAX_LENGTH}
             disabled={pending}
-            placeholder="Ask about the portfolio, a specialist, or a next step…"
+            placeholder="Ask Aiden about Omar, the projects or the headquarters…"
             className="min-w-0 flex-1 border border-white/20 bg-[#101216] px-3 py-2.5 text-[13px] text-[#f2f0eb] outline-none placeholder:text-[#6f6b63] focus-visible:border-[#c7a76b] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#c7a76b] disabled:opacity-60"
           />
           <button
@@ -200,7 +200,7 @@ export default function AidenChat({ className = '' }: { className?: string }) {
           </button>
         </div>
         <p className="mt-2.5 text-[10px] leading-4 text-[#77736b]">
-          AIDEN prepares drafts and outlines next steps. It never sends email or commits the founder to an action.
+          Aiden provides information and prepares contact drafts for you to review.
         </p>
       </form>
     </section>

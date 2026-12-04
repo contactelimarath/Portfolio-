@@ -86,7 +86,7 @@ const TOOL_DECLARATIONS: FunctionDeclaration[] = [
   },
   {
     name: 'select_specialist',
-    description: "Route the visitor's topic to the most relevant AIDEN specialist.",
+    description: "Route the visitor's topic to the most relevant Aiden topic.",
     parameters: {
       type: Type.OBJECT,
       properties: {
@@ -115,7 +115,7 @@ function runTool(name: string, args: ToolArgs): Record<string, unknown> {
   if (name === 'get_portfolio_facts')
     return {
       founder: 'Omar El Imarath',
-      portfolio_areas: ['Android security and passkeys', 'Network privacy architecture', 'Software engineering and applied AI'],
+      portfolio_areas: ['Android security and passkeys', 'Network privacy architecture', 'Software engineering and digital systems'],
       principles: ['Understand', 'Architect', 'Build', 'Verify'],
     };
   if (name === 'get_contact_options')
@@ -140,9 +140,7 @@ function runTool(name: string, args: ToolArgs): Record<string, unknown> {
         ? 'Network Privacy'
         : /design|brand|layout|interface|portfolio/.test(topic)
           ? 'Digital Design'
-          : /ai|model|agent|automation|prompt/.test(topic)
-            ? 'AI & Automation'
-            : 'Software Engineering';
+          : 'Software Engineering';
     return { specialist, topic: String(args.topic || ''), note: 'AIDEN knowledge-routing category; not a claim of external staffing.' };
   }
   if (name === 'build_workflow')
@@ -307,6 +305,15 @@ async function startServer() {
   app.listen(PORT, () => {
     console.log(`Server listening on port ${PORT} (dev mode: ${isDev})`);
   });
+
+  // The platform's preview tooling expects the dev server on 3000, while the
+  // sandbox may pin BL_SERVER_PORT to another value. In development, serve
+  // both so the preview and the local automation browser always have a route.
+  if (isDev && PORT !== 3000) {
+    app.listen(3000, () => {
+      console.log(`Server listening on port 3000 (dev mode: ${isDev})`);
+    });
+  }
 }
 
 // Malformed JSON and unexpected failures always answer with JSON, never HTML.
