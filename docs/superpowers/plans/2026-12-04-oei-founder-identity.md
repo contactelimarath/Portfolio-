@@ -49,6 +49,8 @@
 
 **Files:**
 - Modify: `index.html`
+- Modify: `worker.ts`
+- Modify: `server.ts`
 
 **Interfaces:**
 - Consumes: existing page title, canonical URL, social metadata, and Person structured data.
@@ -59,7 +61,23 @@
 - [ ] **Step 2: Verify metadata strings and ensure the canonical URL was not altered.**
   Expected: metadata describes the Digital Headquarters and the canonical remains the existing configured value.
 
-### Task 3: Regression review and deployment gate
+### Task 3: Align the AI runtime and local development assistant
+
+**Files:**
+- Modify: `worker.ts`
+- Modify: `server.ts`
+
+**Interfaces:**
+- Consumes: existing `/api/chat`, `/api/health`, and `/api/metrics` handlers.
+- Produces: consistent Aiden role and founder-authority boundaries across deployed Worker source and local Express mode; no unsupported profile claims or fabricated metrics.
+
+- [ ] **Step 1: Verify the existing system prompt and local fallback contain obsolete positioning and unsupported claims.**
+- [ ] **Step 2: Update the Worker system instruction to the exact Aiden role and founder authority model.**
+- [ ] **Step 3: Replace local Express assistant biography and technical claims with approved portfolio areas and verified contact routes.**
+- [ ] **Step 4: Change local `/api/metrics` to an unpublished/ unverified response, consistent with the Worker.**
+- [ ] **Step 5: Re-run source acceptance checks for the role, authority boundaries, and absence of unsupported numeric claims.**
+
+### Task 4: Regression review and deployment gate
 
 **Files:**
 - Review: `src/OEISolutions.tsx`, `src/index.css`, `src/App.tsx`, `index.html`, `package.json`
