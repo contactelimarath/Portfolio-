@@ -333,17 +333,9 @@ export default function OEISolutions() {
         </section>
 
         <section id="aiden" className="scroll-mt-[70px] border-y border-white/20 bg-[#0d0f12]">
-          <div className="mx-auto max-w-[1500px] px-5 py-14 sm:px-8 lg:px-12 lg:py-20">
-            <div className="grid gap-8 lg:grid-cols-[1.05fr_.95fr]">
-              <div className="min-w-0">
-                <Eyebrow>VIRTUAL OPERATIONS</Eyebrow>
-                <h2 className="font-serif text-4xl leading-tight sm:text-5xl">AIDEN<br /><span className="text-[#c7a76b]">OPERATIONAL ASSISTANT</span></h2>
-                <p className="mt-5 text-sm leading-7 text-[#aaa69c]">Ask Aiden about Omar’s biography, direction, principles, commitments, projects or official contact details.</p>
-                <AidenChat className="mt-7" />
-                <p className="mt-5 border-l border-[#c7a76b] pl-4 text-xs leading-6 text-[#d2cec5]">The founder retains principal authority. Aiden provides assistance and does not independently approve consequential actions.</p>
-              </div>
-              <div className="grid content-start gap-3 sm:grid-cols-2">{[['Operational planning','Structure priorities, prepare reports and identify unresolved issues.'],['Project coordination','Organise project stages, records and defined workflows.'],['Technical assistance','Support architecture reviews, debugging and documentation.'],['Research support','Compare sources, distinguish evidence from assumptions and summarise findings.']].map(([title, copy]) => <article key={title} className="border border-white/20 bg-[#101216] p-5"><CheckCircle2 size={19} className="text-[#c7a76b]" /><h3 className="mt-4 text-sm font-semibold">{title}</h3><p className="mt-2 text-xs leading-6 text-[#aaa69c]">{copy}</p></article>)}</div>
-            </div>
+          <div className="mx-auto max-w-[1050px] px-5 py-14 sm:px-8 lg:px-12 lg:py-20">
+            <div className="mb-7 text-center"><Eyebrow>VIRTUAL ASSISTANT</Eyebrow><h2 className="font-serif text-4xl leading-tight sm:text-5xl">AIDEN <span className="text-[#c7a76b]">VIRTUAL ASSISTANT</span></h2><p className="mx-auto mt-4 max-w-xl text-sm leading-7 text-[#aaa69c]">Ask Aiden about Omar’s biography, vision, mission, core values, commitments, projects or official contact details.</p></div>
+            <AidenChat />
           </div>
         </section>
 
