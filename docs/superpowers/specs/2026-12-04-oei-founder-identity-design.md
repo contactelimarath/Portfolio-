@@ -10,7 +10,9 @@ Align the existing founder-led digital headquarters with the approved founder id
 - Make the Aiden Executive Office explicit in the primary navigation and homepage operating summary.
 - Remove obsolete AI Teacher wording rather than retaining it as a negative comparison.
 - Align social metadata with the founder-led Digital Headquarters identity.
-- Preserve existing contact routes, API endpoints, AI backend, project sections, and responsive layout rules.
+- Preserve existing contact routes, API endpoints, project sections, and responsive layout rules.
+- Align both the Cloudflare Worker system prompt and local Express development assistant with the approved Aiden role.
+- Remove unsupported biography, credential, achievement, project-performance, and live-metric claims from the local development assistant.
 
 ## Non-goals
 - Do not create separate applications or introduce a new framework/router.
