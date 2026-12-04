@@ -1,14 +1,14 @@
 import React, { useMemo, useState } from 'react';
 import {
   ArrowLeft, ArrowRight, ArrowUpRight, BookOpen, CheckCircle2, Cloud,
-  Code2, Compass, Github, Layers3, Linkedin, Mail, Menu, Network,
+  Code2, Compass, GitBranch, Layers3, Linkedin, Mail, Menu, Network,
   Search, ShieldCheck, Smartphone, Terminal, Workflow, X
 } from 'lucide-react';
 import AidenChat from './aiden/AidenChat';
 
 const email = 'contact.elimarath@gmail.com';
 const linkedin = 'https://www.linkedin.com/in/omar-el-imarath-943537194/';
-const github = 'https://github.com/contactelimarath';
+const gitlab = 'https://gitlab.com/contactelimarath';
 
 const categories = [
   { label: 'All Projects', icon: Layers3 },
@@ -344,7 +344,7 @@ export default function OEISolutions() {
         </section>
 
         <section id="contact" className="scroll-mt-[70px] border-t border-white/20 bg-[#0d0f12]">
-          <div className="mx-auto flex max-w-[1500px] flex-col justify-between gap-8 px-5 py-14 sm:px-8 lg:flex-row lg:items-end lg:px-12 lg:py-16"><div><Eyebrow>OFFICIAL CONTACT</Eyebrow><h2 className="font-serif text-4xl sm:text-5xl">Correspondence with<br /><span className="text-[#c7a76b]">purpose and clarity.</span></h2><p className="mt-4 text-sm text-[#aaa69c]">For project enquiries, technical discussions and professional correspondence.</p></div><div className="flex flex-wrap gap-3"><a href={`mailto:${email}`} className="inline-flex items-center gap-3 border border-[#c7a76b] bg-[#c7a76b] px-5 py-3 text-[10px] font-bold text-[#17140e]">EMAIL <Mail size={14} /></a><a href={linkedin} target="_blank" rel="noreferrer" className="inline-flex items-center gap-3 border border-white/30 px-5 py-3 text-[10px] hover:border-[#c7a76b]">LINKEDIN <Linkedin size={14} /></a><a href={github} target="_blank" rel="noreferrer" className="inline-flex items-center gap-3 border border-white/30 px-5 py-3 text-[10px] hover:border-[#c7a76b]">GITHUB <Github size={14} /></a></div></div>
+          <div className="mx-auto flex max-w-[1500px] flex-col justify-between gap-8 px-5 py-14 sm:px-8 lg:flex-row lg:items-end lg:px-12 lg:py-16"><div><Eyebrow>OFFICIAL CONTACT</Eyebrow><h2 className="font-serif text-4xl sm:text-5xl">Correspondence with<br /><span className="text-[#c7a76b]">purpose and clarity.</span></h2><p className="mt-4 text-sm text-[#aaa69c]">For project enquiries, technical discussions and professional correspondence.</p></div><div className="flex flex-wrap gap-3"><a href={`mailto:${email}`} className="inline-flex items-center gap-3 border border-[#c7a76b] bg-[#c7a76b] px-5 py-3 text-[10px] font-bold text-[#17140e]">EMAIL <Mail size={14} /></a><a href={linkedin} target="_blank" rel="noreferrer" className="inline-flex items-center gap-3 border border-white/30 px-5 py-3 text-[10px] hover:border-[#c7a76b]">LINKEDIN <Linkedin size={14} /></a><a href={gitlab} target="_blank" rel="noreferrer" className="inline-flex items-center gap-3 border border-white/30 px-5 py-3 text-[10px] hover:border-[#c7a76b]">GITLAB <GitBranch size={14} /></a></div></div>
         </section>
       </main>
       <footer className="flex flex-col justify-between gap-3 px-5 py-6 text-[9px] tracking-[.14em] text-[#817d75] sm:flex-row sm:items-center sm:px-8 lg:px-12"><span>OMARELIMARATH — DIGITAL HEADQUARTERS</span><span>BUILD · INNOVATE · EMPOWER</span><span>© {new Date().getFullYear()} OMARELIMARATH</span></footer>

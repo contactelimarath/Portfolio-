@@ -2,14 +2,14 @@ import React, { FormEvent, useEffect, useRef, useState } from 'react';
 import OEISolutions from './OEISolutions';
 import { AIDEN_API_CHAT, AIDEN_API_HEALTH } from './lib/aiden';
 import {
-  ArrowDown, ArrowUpRight, Check, Github, Linkedin, Mail, Menu,
+  ArrowDown, ArrowUpRight, Check, GitBranch, Linkedin, Mail, Menu,
   MessageCircle, Send, ShieldCheck, Sparkles, Terminal, X, Zap
 } from 'lucide-react';
 
 type ChatMessage = { role: 'user' | 'model'; text: string };
 
 const LINKEDIN_URL = 'https://www.linkedin.com/in/omar-el-imarath-943537194/';
-const GITHUB_URL = 'https://github.com/contactelimarath';
+const GITLAB_URL = 'https://gitlab.com/contactelimarath';
 const PROFILE_PHOTOS = [
   {
     src: '/assets/founder-full-length.webp',
@@ -294,7 +294,7 @@ function PortfolioStudio() {
               <div className="flex flex-col gap-3">
                 <a href="mailto:contact.elimarath@gmail.com" className="inline-flex items-center justify-between gap-8 rounded-full bg-[#10120c] px-6 py-4 text-sm font-semibold text-white transition hover:bg-[#292d20]">Email Omar <ArrowUpRight size={18} /></a>
                 <a href={LINKEDIN_URL} target="_blank" rel="noopener noreferrer" className="inline-flex items-center justify-between gap-8 rounded-full border border-[#10120c]/30 px-6 py-4 text-sm font-semibold transition hover:bg-white/25">LinkedIn <Linkedin size={17} /></a>
-                <a href={GITHUB_URL} target="_blank" rel="noopener noreferrer" className="inline-flex items-center justify-between gap-8 rounded-full border border-[#10120c]/30 px-6 py-4 text-sm font-semibold transition hover:bg-white/25">GitHub <Github size={17} /></a>
+                <a href={GITLAB_URL} target="_blank" rel="noopener noreferrer" className="inline-flex items-center justify-between gap-8 rounded-full border border-[#10120c]/30 px-6 py-4 text-sm font-semibold transition hover:bg-white/25">GitLab <GitBranch size={17} /></a>
               </div>
             </div>
           </div>
@@ -306,7 +306,7 @@ function PortfolioStudio() {
         <span className="flex items-center gap-4">
           <a href="mailto:contact.elimarath@gmail.com" className="transition hover:text-white">EMAIL</a>
           <a href={LINKEDIN_URL} target="_blank" rel="noopener noreferrer" className="transition hover:text-white">LINKEDIN</a>
-          <a href={GITHUB_URL} target="_blank" rel="noopener noreferrer" className="transition hover:text-white">GITHUB</a>
+          <a href={GITLAB_URL} target="_blank" rel="noopener noreferrer" className="transition hover:text-white">GITLAB</a>
         </span>
       </footer>
 
