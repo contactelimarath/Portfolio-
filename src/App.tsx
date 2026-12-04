@@ -41,8 +41,8 @@ const projects = [
     number: '03',
     category: 'APPLIED AI',
     title: 'Portfolio AI assistant',
-    description: 'A conversational interface powered by Cloudflare Workers AI, with specialist routing and verified contact workflows.',
-    tags: ['TypeScript', 'Cloudflare Workers AI', 'Tool calling']
+    description: 'A conversational interface prototype designed for an AI backend. Live model availability and chat integration are not currently verified.',
+    tags: ['TypeScript', 'Prototype interface', 'Backend not verified']
   }
 ];
 
