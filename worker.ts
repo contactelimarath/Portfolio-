@@ -104,19 +104,37 @@ async function handleChat(request: Request, env: Env): Promise<Response> {
   return json({ reply: localReply(body.message), source: "aiden-safe-fallback", assistant: "AIDEN" });
 }
 
-const withSecurityHeaders = (response: Response): Response => {
+const withSecurityHeaders = (response: Response, origin: string | null): Response => {
   const headers = new Headers(response.headers);
   headers.set("strict-transport-security", "max-age=31536000; includeSubDomains");
   headers.set("content-security-policy", "default-src 'self' https: data: blob:; script-src 'self' https:; style-src 'self' https: 'unsafe-inline'; img-src 'self' https: data: blob:; font-src 'self' https: data:; connect-src 'self' https: wss:; frame-src 'self' https:; object-src 'none'; base-uri 'self'; frame-ancestors 'self'; form-action 'self' https:; upgrade-insecure-requests");
   headers.set("x-content-type-options", "nosniff");
   headers.set("x-frame-options", "SAMEORIGIN");
   headers.set("referrer-policy", "strict-origin-when-cross-origin");
+  if (origin && isAllowedOrigin(origin)) {
+    headers.set("access-control-allow-origin", origin);
+    headers.set("access-control-allow-methods", "GET, POST, OPTIONS");
+    headers.set("access-control-allow-headers", "Content-Type");
+    headers.set("access-control-max-age", "86400");
+    headers.append("vary", "Origin");
+  }
   return new Response(response.body, { status: response.status, statusText: response.statusText, headers });
 };
+
+function isAllowedOrigin(origin: string): boolean {
+  return origin === "https://omarelimarath.pages.dev" ||
+    origin === "http://localhost:3000" ||
+    origin === "http://127.0.0.1:3000" ||
+    /^https:\/\/[a-z0-9-]+\.omarelimarath\.pages\.dev$/i.test(origin);
+}
 
 export default {
   async fetch(request: Request, env: Env): Promise<Response> {
     const url = new URL(request.url);
+    const origin = request.headers.get("Origin");
+    if (request.method === "OPTIONS" && url.pathname.startsWith("/api/")) {
+      return withSecurityHeaders(new Response(null, { status: 204 }), origin);
+    }
     let response: Response;
     if (url.pathname === "/api/health") {
       response = request.method === "GET" ? json({ ok: true, service: "portfolio-api", aiConfigured: Boolean(env.AI), model: MODEL, assistant: "AIDEN" }) : json({ error: "Method not allowed" }, 405);
@@ -135,6 +153,6 @@ export default {
         response = await env.ASSETS.fetch(new Request(fallbackUrl, request));
       }
     }
-    return withSecurityHeaders(response);
+    return withSecurityHeaders(response, origin);
   },
 };

@@ -1,5 +1,6 @@
 import React, { FormEvent, useEffect, useRef, useState } from 'react';
 import OEISolutions from './OEISolutions';
+import { AIDEN_API_CHAT, AIDEN_API_HEALTH } from './lib/aiden';
 import {
   ArrowDown, ArrowUpRight, Check, Github, Linkedin, Mail, Menu,
   MessageCircle, Send, ShieldCheck, Sparkles, Terminal, X, Zap
@@ -64,7 +65,7 @@ function PortfolioStudio() {
 
   useEffect(() => {
     let active = true;
-    fetch('/api/health')
+    fetch(AIDEN_API_HEALTH)
       .then((response) => {
         if (!response.ok) throw new Error('API unavailable');
         return response.json();
@@ -98,7 +99,7 @@ function PortfolioStudio() {
     setChatError('');
 
     try {
-      const response = await fetch('/api/chat', {
+      const response = await fetch(AIDEN_API_CHAT, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({

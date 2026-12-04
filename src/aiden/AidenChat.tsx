@@ -1,5 +1,6 @@
 import { FormEvent, useCallback, useEffect, useRef, useState } from 'react';
 import { AlertTriangle, RotateCcw, Send, Sparkles } from 'lucide-react';
+import { AIDEN_API_CHAT } from '../lib/aiden';
 
 export type AidenMessage = { role: 'user' | 'model'; text: string };
 
@@ -16,7 +17,7 @@ const COUNTER_THRESHOLD = 3200;
 /**
  * Aiden — website virtual assistant chat.
  *
- * Posts to the existing /api/chat contract (Cloudflare Worker parity):
+ * Posts to the live Cloudflare Worker /api/chat contract:
  * { message, history: [{ role, text }] } -> { reply }.
  */
 export default function AidenChat({ className = '' }: { className?: string }) {
@@ -59,7 +60,7 @@ export default function AidenChat({ className = '' }: { className?: string }) {
       setPending(true);
 
       try {
-        const response = await fetch('/api/chat', {
+        const response = await fetch(AIDEN_API_CHAT, {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({ message, history }),
