@@ -109,7 +109,6 @@ function Header() {
   const [menuOpen, setMenuOpen] = useState(false);
   const nav = [
     ['HOME', '#home'],
-    ['FOUNDER', '#founder'],
     ['DIGITAL STUDIO', '#studio'],
     ['OEI SOLUTIONS', '#solutions'],
     ['CONTACT', '#contact'],
@@ -301,16 +300,6 @@ export default function OEISolutions() {
                 </section>
               )}
             </div>
-          </div>
-        </section>
-
-        <section id="founder" className="scroll-mt-[70px] border-y border-white/20 bg-[#0d0f12]">
-          <div className="mx-auto grid max-w-[1500px] items-center gap-10 px-5 py-16 sm:px-8 lg:grid-cols-[.8fr_1.2fr] lg:px-12 lg:py-20">
-            <div className="grid grid-cols-2 gap-3">
-              <img src="/assets/founder-full-length.webp" alt="Omar El Imarath — full-length portrait" className="aspect-[3/5] w-full border border-[#c7a76b]/35 object-cover object-top" />
-              <img src="/assets/founder-portrait.webp" alt="Omar El Imarath — portrait" className="mt-8 aspect-[3/5] w-full border border-white/20 object-cover object-top" />
-            </div>
-            <div><Eyebrow>FOUNDER / PRINCIPAL AUTHORITY</Eyebrow><h2 className="font-serif text-4xl leading-tight sm:text-5xl">Omar El Imarath</h2><p className="mt-5 max-w-2xl text-base leading-8 text-[#d1cdc4]">“My identity is not something I announce to the world. It is something my decisions demonstrate over time.”</p><p className="mt-5 max-w-2xl text-sm leading-7 text-[#a8a49b]">Principal authority for the OMARELIMARATH Digital Headquarters. Direction, priorities and consequential decisions remain with the founder.</p><div className="mt-7 flex flex-wrap gap-3"><a href={linkedin} target="_blank" rel="noreferrer" className="border border-white/30 px-5 py-3 text-[10px] tracking-wide hover:border-[#c7a76b]">LINKEDIN ↗</a><a href={github} target="_blank" rel="noreferrer" className="border border-white/30 px-5 py-3 text-[10px] tracking-wide hover:border-[#c7a76b]">GITHUB ↗</a></div></div>
           </div>
         </section>
 

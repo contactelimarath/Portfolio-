@@ -39,10 +39,10 @@ const projects = [
   },
   {
     number: '03',
-    category: 'APPLIED AI',
-    title: 'Portfolio AI assistant',
-    description: 'A conversational interface prototype designed for an AI backend. Live model availability and chat integration are not currently verified.',
-    tags: ['TypeScript', 'Prototype interface', 'Backend not verified']
+    category: 'OPERATIONAL SYSTEMS',
+    title: 'Aiden Operational Assistant',
+    description: 'A founder-configured operational support concept for planning, technical documentation, project coordination and structured analysis.',
+    tags: ['Operations', 'Documentation', 'Coordination']
   }
 ];
 
@@ -52,7 +52,7 @@ const capabilities = [
   'Passkeys / FIDO2',
   'TypeScript',
   'Cloudflare Workers',
-  'Applied AI'
+  'Operational systems'
 ];
 
 function PortfolioStudio() {
@@ -61,7 +61,7 @@ function PortfolioStudio() {
   const [activePhoto, setActivePhoto] = useState(0);
   const [apiState, setApiState] = useState<'checking' | 'online' | 'offline'>('checking');
   const [messages, setMessages] = useState<ChatMessage[]>([
-    { role: 'model', text: "Welcome to Omar El Imarath's Digital Headquarters. I am Aiden, the founder-configured AI operational assistant. I can help with project information, technical documentation, research and operational coordination under the founder's authority." }
+    { role: 'model', text: "Welcome to Omar El Imarath's Digital Headquarters. I am Aiden Operational Assistant. I support project information, technical documentation, research and operational coordination under the founder's authority." }
   ]);
   const [draft, setDraft] = useState('');
   const [sending, setSending] = useState(false);
@@ -182,7 +182,7 @@ function PortfolioStudio() {
             </h1>
 
             <p className="mt-9 max-w-xl text-base leading-8 text-[#a4a5ad] sm:text-lg">
-              I'm Omar. I work across software, Android security and applied AI—turning complex technical ideas into useful, dependable systems.
+              I'm Omar. I work across software, Android security and digital systems—turning complex technical ideas into useful, dependable systems.
             </p>
 
             <div className="mt-10 flex flex-wrap items-center gap-4">
@@ -190,7 +190,7 @@ function PortfolioStudio() {
                 EXPLORE THE WORK <ArrowDown className="ml-3 inline h-4 w-4 transition group-hover:translate-y-1" />
               </button>
               <button onClick={() => setChatOpen(true)} className="flex items-center gap-2 rounded-full border border-white/20 px-6 py-4 text-xs font-bold text-white transition hover:border-white/60 hover:bg-white/[.05]">
-                <MessageCircle size={15} /> ASK THE AI
+                <MessageCircle size={15} /> CONTACT AIDEN
               </button>
             </div>
 
@@ -321,7 +321,7 @@ function PortfolioStudio() {
             <div className="flex items-center justify-between bg-[#f1f1f1] px-5 py-4 text-[#10120c]">
               <div className="flex items-center gap-3">
                 <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#10120c] text-[#f1f1f1]"><Sparkles size={18} /></div>
-                <div><p className="text-sm font-bold">AIDEN · Chief Operational Officer (Virtual)</p><p className="mt-0.5 text-[10px] text-[#555555]">Founder-configured AI operational assistant</p></div>
+                <div><p className="text-sm font-bold">AIDEN OPERATIONAL ASSISTANT</p><p className="mt-0.5 text-[10px] text-[#555555]">Founder-configured operational assistant</p></div>
               </div>
               <button onClick={() => setChatOpen(false)} className="rounded-full p-2 hover:bg-black/10" aria-label="Close assistant"><X size={18} /></button>
             </div>
@@ -332,7 +332,7 @@ function PortfolioStudio() {
             </div>
             {chatError && <p className="px-4 pb-2 text-xs text-[#f28f7e]">{chatError}</p>}
             <form onSubmit={sendMessage} className="flex gap-2 border-t border-white/10 p-3">
-              <input value={draft} onChange={(event) => setDraft(event.target.value)} maxLength={8000} placeholder="Ask a question…" className="min-w-0 flex-1 rounded-full border border-white/10 bg-[#20242e] px-4 py-3 text-sm text-white outline-none placeholder:text-[#777a82] focus:border-white/60" />
+              <input value={draft} onChange={(event) => setDraft(event.target.value)} maxLength={8000} placeholder="Send an operational request…" className="min-w-0 flex-1 rounded-full border border-white/10 bg-[#20242e] px-4 py-3 text-sm text-white outline-none placeholder:text-[#777a82] focus:border-white/60" />
               <button type="submit" disabled={sending || !draft.trim()} className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-white text-[#10120c] transition hover:bg-[#dedede] disabled:opacity-40" aria-label="Send message"><Send size={17} /></button>
             </form>
           </section>
