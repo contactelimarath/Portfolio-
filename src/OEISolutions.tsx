@@ -1,5 +1,5 @@
-import React from 'react';
-import { ArrowUpRight, ShieldCheck, Compass, BookOpen, Cpu, Layers3, Mail, Github, Linkedin, Terminal, Network, FileText, Search, CheckCircle2 } from 'lucide-react';
+import React, { useState } from 'react';
+import { ArrowUpRight, ShieldCheck, Compass, BookOpen, Cpu, Layers3, Mail, Github, Linkedin, Terminal, Network, FileText, Search, CheckCircle2, Menu, X } from 'lucide-react';
 
 const email = 'contact.elimarath@gmail.com';
 const linkedin = 'https://www.linkedin.com/in/omar-el-imarath-943537194/';
@@ -38,13 +38,27 @@ const responsibilities = [
 ];
 
 function Header() {
-  const nav = [['Home','#home'],['Founder','#founder'],['Vision & Mission','#direction'],['Core Values','#values'],['Commitments','#commitments'],['Digital Projects','#projects'],['Aiden','#aiden'],['Knowledge','#knowledge'],['Contact','#contact']];
+  const [menuOpen, setMenuOpen] = useState(false);
+  const nav = [['Home','#home'],['Founder','#founder'],['Vision & Mission','#direction'],['Core Values','#values'],['Commitments','#commitments'],['Digital Projects','#projects'],['Aiden Office','#aiden'],['Knowledge','#knowledge'],['Contact','#contact']];
   return <header className="sticky top-0 z-40 border-b border-[#c7a76b]/20 bg-[#0b0c0f]/95 backdrop-blur-xl">
-    <div className="mx-auto flex max-w-[1500px] items-center justify-between gap-8 px-8 py-5">
-      <a href="#home" className="flex shrink-0 items-center gap-3"><span className="grid h-11 w-11 place-items-center border border-[#c7a76b]/60 text-sm font-black tracking-widest text-[#d8bd86]">OEI</span><span><span className="block text-[12px] font-bold tracking-[.2em] text-[#f4f0e8]">OMARELIMARATH</span><span className="mt-1 block text-[9px] tracking-[.28em] text-[#9d8a65]">DIGITAL HEADQUARTERS</span></span></a>
-      <nav className="flex items-center gap-5 text-[11px] font-medium text-[#c4c0b7]">{nav.map(([label,href])=><a key={href} href={href} className="whitespace-nowrap transition hover:text-[#e2c78f]">{label}</a>)}</nav>
-      <a href="#aiden" className="shrink-0 border border-[#c7a76b]/50 px-4 py-3 text-[10px] font-bold tracking-[.16em] text-[#e2c78f] transition hover:bg-[#c7a76b]/10">VIRTUAL EXECUTIVE OFFICE ↗</a>
+    <div className="mx-auto flex max-w-[1500px] items-center justify-between gap-6 px-5 py-4 sm:px-8 lg:px-12">
+      <a href="#home" onClick={() => setMenuOpen(false)} className="flex shrink-0 items-center gap-3">
+        <span className="grid h-10 w-10 place-items-center border border-[#c7a76b]/60 text-sm font-black tracking-widest text-[#d8bd86]">OEI</span>
+        <span><span className="block text-[11px] font-bold tracking-[.16em] text-[#f4f0e8]">OMARELIMARATH</span><span className="mt-1 block text-[9px] tracking-[.22em] text-[#9d8a65]">DIGITAL HEADQUARTERS</span></span>
+      </a>
+      <nav aria-label="Main navigation" className="hidden items-center gap-4 text-[10px] font-medium text-[#c4c0b7] xl:flex">
+        {nav.map(([label,href])=><a key={href} href={href} className="whitespace-nowrap transition hover:text-[#e2c78f]">{label}</a>)}
+      </nav>
+      <div className="flex shrink-0 items-center gap-3">
+        <a href="#aiden" className="hidden border border-[#c7a76b]/50 px-4 py-3 text-[9px] font-bold tracking-[.12em] text-[#e2c78f] transition hover:bg-[#c7a76b]/10 sm:inline-flex">VIRTUAL EXECUTIVE OFFICE ↗</a>
+        <button type="button" onClick={() => setMenuOpen(!menuOpen)} aria-expanded={menuOpen} aria-label={menuOpen ? "Close navigation" : "Open navigation"} className="grid h-10 w-10 place-items-center border border-[#c7a76b]/40 text-[#e2c78f] xl:hidden">
+          {menuOpen ? <X size={18}/> : <Menu size={18}/>}
+        </button>
+      </div>
     </div>
+    {menuOpen && <nav aria-label="Mobile navigation" className="grid grid-cols-2 gap-1 border-t border-[#c7a76b]/15 bg-[#0e1014] px-5 py-4 sm:grid-cols-3 xl:hidden">
+      {nav.map(([label,href])=><a key={href} href={href} onClick={() => setMenuOpen(false)} className="px-3 py-3 text-xs text-[#d2cbbd] transition hover:bg-[#c7a76b]/10 hover:text-[#e2c78f]">{label}</a>)}
+    </nav>}
   </header>;
 }
 
