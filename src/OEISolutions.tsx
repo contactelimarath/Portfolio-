@@ -4,6 +4,7 @@ import {
   Code2, Compass, Github, Layers3, Linkedin, Mail, Menu, Network,
   Search, ShieldCheck, Smartphone, Terminal, Workflow, X
 } from 'lucide-react';
+import AidenChat from './aiden/AidenChat';
 
 const email = 'contact.elimarath@gmail.com';
 const linkedin = 'https://www.linkedin.com/in/omar-el-imarath-943537194/';
@@ -115,18 +116,29 @@ function Header() {
     ['AIDEN OFFICE', '#aiden-office'],
     ['CONTACT', '#contact'],
   ];
+  // Hands the visitor straight to the live AIDEN panel and puts the caret in the input.
+  const contactAiden = () => {
+    setMenuOpen(false);
+    document.getElementById('aiden-office')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    window.dispatchEvent(new CustomEvent('aiden:focus'));
+  };
   return (
     <header className="sticky top-0 z-50 border-b border-white/20 bg-[#08090a]/95 backdrop-blur-xl">
-      <div className="flex min-h-[70px] items-center justify-between gap-4 px-5 sm:px-8 xl:px-12">
-        <a href="#home" className="shrink-0 font-serif text-[22px] tracking-[.015em] text-[#f4f1e9] sm:text-[27px]">OMARELIMARATH</a>
-        <nav aria-label="Main navigation" className="hidden h-[70px] items-center gap-4 lg:flex xl:gap-7">
+      <div className="flex min-h-[70px] items-center justify-between gap-3 px-5 sm:px-8 xl:px-12">
+        <a href="#home" className="shrink-0 font-serif text-[15px] tracking-[.015em] text-[#f4f1e9] sm:text-[22px] xl:text-[27px]">OMARELIMARATH</a>
+        <nav aria-label="Main navigation" className="hidden h-[70px] items-center gap-3 lg:flex xl:gap-6">
           {nav.map(([label, href]) => (
             <a key={href} href={href} className="flex h-full items-center border-b-2 border-transparent px-1 text-[11px] font-semibold tracking-wide text-[#e5e2dc] transition hover:border-[#c7a76b] hover:text-white">{label}</a>
           ))}
         </nav>
-        <button type="button" onClick={() => setMenuOpen(!menuOpen)} aria-label={menuOpen ? 'Close navigation' : 'Open navigation'} aria-expanded={menuOpen} className="grid h-10 w-10 place-items-center border border-white/25 text-white lg:hidden">
-          {menuOpen ? <X size={19} /> : <Menu size={19} />}
-        </button>
+        <div className="flex shrink-0 items-center gap-2 sm:gap-3">
+          <button type="button" onClick={contactAiden} className="inline-flex items-center border border-[#c7a76b]/70 px-2 py-2 text-[9px] font-bold tracking-[.08em] text-[#e3c78f] transition hover:border-[#c7a76b] hover:bg-[#c7a76b]/10 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#c7a76b] sm:px-3.5 sm:text-[10px] sm:tracking-[.12em]">
+            CONTACT AIDEN
+          </button>
+          <button type="button" onClick={() => setMenuOpen(!menuOpen)} aria-label={menuOpen ? 'Close navigation' : 'Open navigation'} aria-expanded={menuOpen} className="grid h-10 w-10 place-items-center border border-white/25 text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#c7a76b] lg:hidden">
+            {menuOpen ? <X size={19} /> : <Menu size={19} />}
+          </button>
+        </div>
       </div>
       {menuOpen && (
         <nav aria-label="Mobile navigation" className="grid grid-cols-2 border-t border-white/15 bg-[#0d0e10] p-3 lg:hidden">
@@ -348,9 +360,15 @@ export default function OEISolutions() {
 
         <section id="aiden-office" className="scroll-mt-[70px] border-y border-white/20 bg-[#0d0f12]">
           <div className="mx-auto max-w-[1500px] px-5 py-14 sm:px-8 lg:px-12 lg:py-20">
-            <div className="grid gap-8 lg:grid-cols-[.8fr_1.2fr]">
-              <div><Eyebrow>VIRTUAL OPERATIONS</Eyebrow><h2 className="font-serif text-4xl leading-tight sm:text-5xl">AIDEN<br /><span className="text-[#c7a76b]">OPERATIONAL ASSISTANT</span></h2><p className="mt-5 text-sm leading-7 text-[#aaa69c]">Aiden is the founder-configured Virtual Assistant for operational planning, project coordination, technical documentation and structured analysis under the founder’s direction.</p><p className="mt-5 border-l border-[#c7a76b] pl-4 text-xs leading-6 text-[#d2cec5]">The founder retains principal authority. Aiden provides assistance and does not independently approve consequential actions.</p></div>
-              <div className="grid gap-3 sm:grid-cols-2">{[['Operational planning','Structure priorities, prepare reports and identify unresolved issues.'],['Project coordination','Organise project stages, records and defined workflows.'],['Technical assistance','Support architecture reviews, debugging and documentation.'],['Research support','Compare sources, distinguish evidence from assumptions and summarise findings.']].map(([title, copy]) => <article key={title} className="border border-white/20 bg-[#101216] p-5"><CheckCircle2 size={19} className="text-[#c7a76b]" /><h3 className="mt-4 text-sm font-semibold">{title}</h3><p className="mt-2 text-xs leading-6 text-[#aaa69c]">{copy}</p></article>)}</div>
+            <div className="grid gap-8 lg:grid-cols-[1.05fr_.95fr]">
+              <div className="min-w-0">
+                <Eyebrow>VIRTUAL OPERATIONS</Eyebrow>
+                <h2 className="font-serif text-4xl leading-tight sm:text-5xl">AIDEN<br /><span className="text-[#c7a76b]">OPERATIONAL ASSISTANT</span></h2>
+                <p className="mt-5 text-sm leading-7 text-[#aaa69c]">Aiden is the founder-configured Virtual Assistant for operational planning, project coordination, technical documentation and structured analysis under the founder’s direction.</p>
+                <AidenChat className="mt-7" />
+                <p className="mt-5 border-l border-[#c7a76b] pl-4 text-xs leading-6 text-[#d2cec5]">The founder retains principal authority. Aiden provides assistance and does not independently approve consequential actions.</p>
+              </div>
+              <div className="grid content-start gap-3 sm:grid-cols-2">{[['Operational planning','Structure priorities, prepare reports and identify unresolved issues.'],['Project coordination','Organise project stages, records and defined workflows.'],['Technical assistance','Support architecture reviews, debugging and documentation.'],['Research support','Compare sources, distinguish evidence from assumptions and summarise findings.']].map(([title, copy]) => <article key={title} className="border border-white/20 bg-[#101216] p-5"><CheckCircle2 size={19} className="text-[#c7a76b]" /><h3 className="mt-4 text-sm font-semibold">{title}</h3><p className="mt-2 text-xs leading-6 text-[#aaa69c]">{copy}</p></article>)}</div>
             </div>
           </div>
         </section>
