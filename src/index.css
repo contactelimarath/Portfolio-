@@ -208,3 +208,7 @@ button { cursor: pointer; }
   footer { padding: 22px 18px !important; }
 }
 
+
+
+/* Headquarters navigation: prevent legacy portfolio breakpoints from exposing desktop links on small screens. */
+@media (max-width: 1279px) { header nav[aria-label="Main navigation"] { display: none !important; } }
