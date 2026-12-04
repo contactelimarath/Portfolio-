@@ -1,0 +1,1 @@
+This folder contains the built output assets for the worker "portfolio" generated at 2026-12-04T23:08:03.904Z.
