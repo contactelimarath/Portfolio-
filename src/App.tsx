@@ -344,8 +344,8 @@ function PortfolioStudio() {
 
 
 export default function App() {
-  // The Digital Headquarters is the canonical home experience on every hostname.
-  // Preserve the earlier portfolio studio as an explicit secondary route.
+  const siteMode = (import.meta as any).env?.VITE_SITE_MODE as string | undefined;
   const isStudioRoute = window.location.pathname === '/studio' || window.location.pathname.startsWith('/studio/');
-  return isStudioRoute ? <PortfolioStudio /> : <OEISolutions />;
+  if (isStudioRoute || siteMode === 'portfolio') return <PortfolioStudio />;
+  return <OEISolutions />;
 }
