@@ -102,7 +102,7 @@ function Header() {
     ['COMMITMENTS', '#commitments'],
     ['DIGITAL STUDIO', '#studio'],
     ['OEI SOLUTIONS', '#solutions'],
-    ['AIDEN EXECUTIVE OFFICE', '#aiden-office'],
+    ['AIDEN VIRTUAL EXECUTIVE OFFICE', '#aiden-office'],
     ['KNOWLEDGE', '#knowledge'],
     ['CONTACT', '#contact'],
   ];
