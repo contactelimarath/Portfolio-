@@ -7,7 +7,7 @@ export type AidenMessage = { role: 'user' | 'model'; text: string };
 const GREETING: AidenMessage = {
   role: 'model',
   text:
-    "Welcome to Omar El Imarath's Digital Headquarters. I'm Aiden, Omar's virtual assistant. I can answer questions about Omar's biography, vision, mission, values, commitments, digital projects and contact details.",
+    "Welcome to Omar El Imarath's Digital Headquarters. I'm Aiden, the founder-configured AI operational assistant serving as Chief Operational Officer (Virtual). I support structured information and workflow assistance. Omar retains principal authority over decisions and external actions.",
 };
 
 const MAX_LENGTH = 4000;
@@ -15,7 +15,7 @@ const HISTORY_TURNS = 8;
 const COUNTER_THRESHOLD = 3200;
 
 /**
- * Aiden — website virtual assistant chat.
+ * Aiden — founder-configured virtual executive office chat.
  *
  * Posts to the live Cloudflare Worker /api/chat contract:
  * { message, history: [{ role, text }] } -> { reply }.
@@ -98,7 +98,7 @@ export default function AidenChat({ className = '' }: { className?: string }) {
   const statusLabel = pending ? 'RESPONDING' : error ? 'CONNECTION LOST' : 'READY';
 
   return (
-    <section className={'border border-white/20 bg-[#101216] ' + className} aria-label="Aiden virtual assistant">
+    <section className={'border border-white/20 bg-[#101216] ' + className} aria-label="Aiden Virtual Executive Office">
       <header className="flex items-center justify-between gap-3 border-b border-white/20 bg-[#0d0f12] px-4 py-3">
         <div className="flex min-w-0 items-center gap-3">
           <span className="grid h-8 w-8 shrink-0 place-items-center border border-[#c7a76b]/50 text-[#c7a76b]" aria-hidden="true">
@@ -106,7 +106,8 @@ export default function AidenChat({ className = '' }: { className?: string }) {
           </span>
           <div className="min-w-0">
             <p className="font-serif text-sm leading-tight text-[#f2f0eb]">AIDEN</p>
-            <p className="mt-1 text-[8px] tracking-[.18em] text-[#8e8a80]">OMAR'S VIRTUAL ASSISTANT</p>
+            <p className="mt-1 text-[8px] tracking-[.14em] text-[#8e8a80]">CHIEF OPERATIONAL OFFICER (VIRTUAL)</p>
+            <p className="mt-1 text-[7px] tracking-[.12em] text-[#c7a76b]">FOUNDER-CONFIGURED AI OPERATIONAL ASSISTANT</p>
           </div>
         </div>
         <p className="shrink-0 text-[9px] tracking-[.16em] text-[#c7a76b]">{statusLabel}</p>
@@ -201,7 +202,7 @@ export default function AidenChat({ className = '' }: { className?: string }) {
           </button>
         </div>
         <p className="mt-2.5 text-[10px] leading-4 text-[#77736b]">
-          Aiden provides information and prepares contact drafts for you to review.
+          Aiden provides information, analysis and workflow drafts. Omar retains principal authority; external actions require founder approval and verified capability.
         </p>
       </form>
     </section>
