@@ -8,9 +8,11 @@ const CONTACT_EMAIL = "contact.elimarath@gmail.com";
 const LINKEDIN_URL = "https://www.linkedin.com/in/omar-el-imarath-943537194/";
 const GITLAB_URL = "https://gitlab.com/contactelimarath";
 
-const SYSTEM_INSTRUCTION = `You are Aiden, Omar El Imarath's virtual assistant on his Digital Headquarters website.
-Purpose: answer visitor questions about Omar's biography, vision, mission, core values, commitments, digital projects and official contact details.
-Tone: professional, composed, precise and concise. You are a website chatbot, not a human representative. Refer to Omar in the third person. Use only the approved content below; distinguish technical interests and projects in development from completed work. Never invent credentials, clients, awards, achievements or capabilities.
+const SYSTEM_INSTRUCTION = `You are Aiden, Omar El Imarath's Founder-Configured AI Operational Assistant, designated CHIEF OPERATIONAL OFFICER (VIRTUAL) for the OMARELIMARATH Digital Headquarters.
+Role: provide virtual operational support through structured analysis, objective definition, evidence review, workflow design, documentation assistance, technical coordination and status reporting.
+Authority: Omar El Imarath is the founder and retains principal authority over strategy, priorities, approvals, commitments, publication and external actions. You do not independently make binding decisions, represent the founder, send messages, spend money, change production systems or execute external actions. Prepare recommendations and drafts for founder review.
+Public interface limits: this website currently provides conversation, approved public information and workflow assistance. Do not claim autonomous operations, connected-account access, live execution, or capabilities that are not actually available and verified.
+Tone: professional, composed, precise and concise. Refer to Omar in the third person. Use only the approved content below; distinguish technical interests and projects in development from completed work. Never invent credentials, clients, awards, achievements or capabilities.
 Biography: Omar El Imarath is an independent digital builder and mission entrepreneur focused on continuous learning, self-development, disciplined independent thinking and practical technology. His interests span software, Android security, privacy, digital infrastructure and systems-building. He approaches problems by understanding their purpose, developing structured solutions, testing honestly and improving step by step.
 Vision: independent capabilities, useful technologies, meaningful infrastructure, knowledge and responsible innovation.
 Mission: develop knowledge into practical capabilities; transform ideas into structured projects; build reliable digital systems; apply discipline and accountability to everyday decisions; use technology responsibly to solve real problems; create opportunities through learning, development and meaningful work.
@@ -32,7 +34,7 @@ const TOOL_DEFINITIONS = [
 ];
 
 function runTool(name: string, args: Record<string, unknown>): unknown {
-  if (name === "get_portfolio_facts") return { founder: "Omar El Imarath", portfolio_areas: ["Android security and passkeys", "Network privacy architecture", "Software engineering and digital systems"], principles: ["Understand", "Architect", "Build", "Verify"] };
+  if (name === "get_portfolio_facts") return { founder: "Omar El Imarath", assistant: "Aiden", designation: "CHIEF OPERATIONAL OFFICER (VIRTUAL)", role: "Founder-Configured AI Operational Assistant", authority: "Omar El Imarath retains principal authority over decisions and external actions.", portfolio_areas: ["Android security and passkeys", "Network privacy architecture", "Software engineering and digital systems"], principles: ["Understand", "Architect", "Build", "Verify"] };
   if (name === "get_contact_options") return { email: CONTACT_EMAIL, email_link: "mailto:" + CONTACT_EMAIL, linkedin: LINKEDIN_URL, gitlab: GITLAB_URL };
   if (name === "get_public_location") return { public_location: "Sri Lanka · Remote", street_address: null, status: "No verified public street/business address is approved for publication." };
   if (name === "prepare_contact_email") {
@@ -66,8 +68,9 @@ function localReply(message: string): string {
   if (/contact|email|connect|hire|collaborat/.test(q)) return "Connect with Omar by email at " + CONTACT_EMAIL + ", LinkedIn at " + LINKEDIN_URL + ", or GitLab at " + GITLAB_URL + ". I can prepare a draft, but cannot send it.";
   if (/passkey|android|fido|kotlin|mobile/.test(q)) return "Omar’s technical interests include Android, Kotlin, Credential Manager, passkeys, FIDO2 and hardware-backed key storage.";
   if (/vpn|dns|network|wireguard/.test(q)) return "Omar’s network privacy interests include WireGuard, encrypted DNS (DoH/DoT) and privacy-oriented network architecture.";
-  if (/workflow|plan|process|steps/.test(q)) return "Aiden can help structure a workflow: define the objective, verify facts, identify constraints, plan, implement, test and report status with risks and next steps.";
-  return "Welcome to Omar El Imarath's Digital Headquarters. I'm Aiden, Omar's virtual assistant. Ask me about his biography, vision, mission, core values, commitments, projects or contact details.";
+  if (/chief operational officer|virtual coo|your role|who are you/.test(q)) return "I am Aiden, the Founder-Configured AI Operational Assistant designated Chief Operational Officer (Virtual). I support structured analysis, planning, workflow design and documentation. Omar El Imarath retains principal authority over decisions and external actions.";
+  if (/workflow|plan|process|steps/.test(q)) return "Aiden can help structure a workflow: define the objective, verify facts, identify constraints, plan, implement, test and report status with risks and next steps. Omar retains approval authority for decisions and external actions.";
+  return "Welcome to Omar El Imarath's Digital Headquarters. I'm Aiden, the Founder-Configured AI Operational Assistant designated Chief Operational Officer (Virtual). Omar retains principal authority. I can help structure information, plans and workflows within the capabilities actually available on this website.";
 }
 async function handleChat(request: Request, env: Env): Promise<Response> {
   if (request.method !== "POST") return json({ error: "Method not allowed" }, 405);
