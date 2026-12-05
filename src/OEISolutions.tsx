@@ -102,13 +102,14 @@ function Header() {
     ['COMMITMENTS', '#commitments'],
     ['DIGITAL STUDIO', '#studio'],
     ['OEI SOLUTIONS', '#solutions'],
-    ['AIDEN', '#aiden'],
+    ['AIDEN EXECUTIVE OFFICE', '#aiden-office'],
+    ['KNOWLEDGE', '#knowledge'],
     ['CONTACT', '#contact'],
   ];
   // Hands the visitor straight to the live AIDEN panel and puts the caret in the input.
   const contactAiden = () => {
     setMenuOpen(false);
-    document.getElementById('aiden')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    document.getElementById('aiden-office')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
     window.dispatchEvent(new CustomEvent('aiden:focus'));
   };
   return (
@@ -332,9 +333,31 @@ export default function OEISolutions() {
           <div className="mt-8 grid gap-4 md:grid-cols-3">{[['Digital Infrastructure','Web platforms, deployment architecture and system operations.'],['Security & Privacy','Privacy-aware application design and network security exploration.'],['Software Development','Application interfaces, maintainable code and technical documentation.']].map(([title, copy]) => <article key={title} className="border border-white/20 bg-[#101216] p-6"><h3 className="font-serif text-xl">{title}</h3><p className="mt-3 text-xs leading-6 text-[#aaa69c]">{copy}</p></article>)}</div>
         </section>
 
-        <section id="aiden" className="scroll-mt-[70px] border-y border-white/20 bg-[#0d0f12]">
-          <div className="mx-auto max-w-[1050px] px-5 py-14 sm:px-8 lg:px-12 lg:py-20">
-            <div className="mb-7 text-center"><Eyebrow>VIRTUAL ASSISTANT</Eyebrow><h2 className="font-serif text-4xl leading-tight sm:text-5xl">AIDEN <span className="text-[#c7a76b]">VIRTUAL ASSISTANT</span></h2><p className="mx-auto mt-4 max-w-xl text-sm leading-7 text-[#aaa69c]">Ask Aiden about Omar’s biography, vision, mission, core values, commitments, projects or official contact details.</p></div>
+        <section id="aiden-office" className="scroll-mt-[70px] border-y border-white/20 bg-[#0d0f12]">
+          <span id="aiden" className="scroll-mt-[70px]" aria-hidden="true" />
+          <div className="mx-auto max-w-[1180px] px-5 py-14 sm:px-8 lg:px-12 lg:py-20">
+            <div className="mb-9 text-center">
+              <Eyebrow>FOUNDER-CONFIGURED AI OPERATIONAL ASSISTANT</Eyebrow>
+              <h2 className="font-serif text-4xl leading-tight sm:text-5xl">AIDEN <span className="text-[#c7a76b]">EXECUTIVE OFFICE</span></h2>
+              <p className="mt-4 font-semibold tracking-[.16em] text-[#e5d0a6]">CHIEF OPERATIONAL OFFICER (VIRTUAL)</p>
+              <p className="mx-auto mt-4 max-w-2xl text-sm leading-7 text-[#aaa69c]">A founder-configured AI operational assistant supporting the organisation of information, structured planning, workflow design, documentation and technical coordination across the Digital Headquarters.</p>
+            </div>
+            <div className="mb-8 grid gap-4 md:grid-cols-2">
+              <article className="border border-white/20 bg-[#101216] p-6">
+                <Eyebrow>OPERATIONAL MANDATE</Eyebrow>
+                <h3 className="font-serif text-xl text-white">Structure. Coordinate. Verify.</h3>
+                <p className="mt-3 text-xs leading-6 text-[#aaa69c]">Aiden supports objective definition, evidence review, operational planning, workflow drafting, technical problem analysis and progress reporting. The public website interface currently supports conversation, information and workflow assistance; it does not claim autonomous execution of external operations.</p>
+              </article>
+              <article className="border border-[#c7a76b]/45 bg-[#101216] p-6">
+                <Eyebrow>FOUNDER AUTHORITY</Eyebrow>
+                <h3 className="font-serif text-xl text-white">Principal authority remains with Omar.</h3>
+                <p className="mt-3 text-xs leading-6 text-[#aaa69c]">Omar El Imarath retains final authority over strategy, priorities, approvals, commitments, publication and external actions. Aiden may analyse, recommend, prepare and report; it does not independently bind, represent or overrule the founder.</p>
+              </article>
+            </div>
+            <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
+              <p className="text-[9px] font-bold tracking-[.18em] text-[#c7a76b]">AIDEN OPERATIONAL CONSOLE</p>
+              <p className="text-[9px] tracking-[.12em] text-[#8e8a80]">AI ASSISTANCE · FOUNDER-LED GOVERNANCE</p>
+            </div>
             <AidenChat />
           </div>
         </section>
