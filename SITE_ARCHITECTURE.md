@@ -1,54 +1,64 @@
 # OMARELIMARATH Digital Headquarters — Site Architecture
 
-## Canonical site mode
+## Canonical deployment and search identity
+- Cloudflare Pages project: `omarelimarath`.
+- Production hostname and canonical URL: `https://omarelimarath.pages.dev/`.
+- Source repository: `contactelimarath/Portfolio-`, production branch `main`.
+- Preserve the existing canonical URL, Google verification metadata, indexability, root route, sitemap and robots policy during this replacement.
+- The site is a responsive, single-page Digital Headquarters. Section navigation uses stable hash anchors; do not create new public URLs unless explicitly approved.
+- Keep the dark graphite, warm gold and editorial serif visual identity.
 
-The Cloudflare Pages project `omarelimarath` serves the OMARELIMARATH Digital Headquarters. The root route is the primary public website. Its visual system is dark graphite, warm gold, serif display typography and a responsive editorial layout.
-
-## Homepage and founder identity
-
-The homepage opens with Omar El Imarath's supplied seated portrait as a large full-width hero background. The banner presents the founder's name and title, **FOUNDER & PRINCIPAL**, followed by the Digital Headquarters designation.
-
-The homepage includes the founder biography, vision, mission, ten core values, commitments, Digital Studio, OEI Solutions, Knowledge and official contact information. Do not invent credentials, employment history, awards, organisational achievements or completed project outcomes. Preserve the user's approved guiding philosophy and distinguish interests and works in progress from verified completed work.
+## Founder identity and authority
+- Founder: Omar El Imarath.
+- Public title: FOUNDER & PRINCIPAL.
+- The founder retains principal authority over strategy, priorities, approvals, commitments, publication and external actions.
+- Preserve the approved biography, vision, mission, ten core values, eight commitments and guiding philosophy.
+- Do not invent credentials, employment history, awards, clients, organisational achievements or completed project outcomes.
+- Distinguish technical interests and projects in development from verified completed work.
 
 ## Navigation and information architecture
+1. Home / founder portrait banner
+2. Founder Biography
+3. Vision
+4. Mission
+5. Core Values
+6. Commitments
+7. Digital Studio / selected projects
+8. OEI Solutions
+9. Aiden Executive Office
+10. Knowledge
+11. Official Contact
 
-- Home / portrait banner
-- Biography
-- Vision
-- Mission
-- Core values
-- Commitments
-- Digital Studio / selected projects
-- OEI Solutions
-- Aiden Virtual Assistant
-- Knowledge
-- Official contact
+All primary sections must be reachable through desktop and responsive mobile navigation. Preserve existing hash links where practical; keep `#aiden` as a compatibility anchor when the new section is `#aiden-office`.
 
-The section links are exposed in the desktop navigation and the responsive mobile navigation.
+## Aiden Virtual Executive Office
+- Official designation: **CHIEF OPERATIONAL OFFICER (VIRTUAL)**.
+- Role description: **Founder-Configured AI Operational Assistant**.
+- Aiden provides virtual operational support through structured analysis, objective definition, evidence review, workflow design, documentation assistance, technical coordination and status reporting.
+- The public website interface currently supports conversation, approved public information and workflow assistance. Do not claim autonomous execution, connected-account access, live operational execution or external actions unless separately implemented and verified.
+- Aiden may analyse, recommend, prepare drafts and report. Aiden does not independently make binding decisions, represent the founder, send messages, spend money or change production systems.
+- Omar El Imarath retains principal authority and approval rights.
+- Keep the existing Aiden chat interface and API contract unless a change is necessary and separately verified.
 
-## Aiden presentation
+## Existing application and service boundaries
+- Front end: React + Vite.
+- Cloudflare Pages project serves the public website.
+- The chat API is the separate Cloudflare Worker service `portfolio` at `https://portfolio.contact-elimarath.workers.dev`.
+- Preserve the `/studio` route and its existing portfolio layout, portrait assets and behavior.
+- Preserve the existing AI and static-asset bindings when changing the Worker.
+- Verify `/api/health`, CORS preflight and a real chat response from the production website origin after any Worker deployment.
 
-Aiden is **only the website chatbot named Aiden Virtual Assistant**. Aiden is not presented as a Chief Operational Officer, executive office, teacher, trained module, human employee or independent authority. Remove role banners, capability-card grids and standalone Aiden project cards. Keep the chatbot interface and its ability to answer questions using the approved public biography, vision, mission, values, commitments, project and contact information. The founder retains all authority over decisions and actions.
+## Search and SEO invariants
+- Keep canonical URL `https://omarelimarath.pages.dev/`.
+- Keep both existing Google site-verification meta tags.
+- Keep `robots.txt` allowing indexing and pointing to the existing sitemap.
+- Keep the XML sitemap valid and rooted at the canonical URL.
+- Do not add `noindex`, change the canonical domain, remove verification metadata or alter DNS as part of the redesign.
+- Since the current public site is a single-page application with hash sections, the sitemap should continue to list the root URL rather than fragment URLs.
 
-## Chat service
-
-The homepage chatbot and the preserved `/studio` chatbot use the Cloudflare Worker service `portfolio` at `portfolio.contact-elimarath.workers.dev`. The Worker exposes `/api/health` and `/api/chat`; it allows CORS only for the production Pages hostname, its Pages preview hostnames and local development origins. Do not revert the frontend to relative `/api/chat` requests on the Pages static host, because that host does not route those paths to the Worker.
-
-The Worker must preserve the existing AI and asset bindings when updated. Verify the preflight response and a real chat response from the production website origin after every Worker change.
-
-## Preserved portfolio route
-
-The earlier portfolio remains available at `/studio`. Preserve its existing layout and both original portrait assets. The homepage's seated portrait is also retained as the large banner image.
-
-## Deployment and domain status
-
-The verified canonical Pages hostname remains `https://omarelimarath.pages.dev/`. Do not publish `omarelimarath.com` as the canonical URL until domain ownership and routing are configured and verified.
-
-## Operating constraints
-
-- Preserve the `/studio` route and existing project functionality.
-- Keep the dark graphite and gold visual identity.
-- Do not add AI terminology or teacher positioning to public-facing copy.
-- Aiden remains a chatbot only; do not restore executive-role positioning.
-- Do not invent biography, credentials, achievements or live capabilities.
-- Verify preview and production deployments separately, including mobile navigation, portrait loading and chatbot requests.
+## Verification requirements
+- Build and type-check the React/Vite project.
+- Verify the Pages preview before production deployment.
+- Verify desktop and mobile navigation, section anchors, portrait assets, the preserved `/studio` route, SEO metadata, sitemap and robots policy.
+- Verify the Aiden API health endpoint and a role/authority response.
+- Report actual results and any unverified items; never claim a test passed without its output.
