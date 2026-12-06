@@ -25,20 +25,21 @@
 6. Commitments
 7. Digital Studio / selected projects
 8. OEI Solutions
-9. Aiden Executive Office
+9. Agent Desk (OMARELIMARATH super agent)
 10. Knowledge
 11. Official Contact
 
-All primary sections must be reachable through desktop and responsive mobile navigation. Preserve existing hash links where practical; keep `#aiden` as a compatibility anchor when the new section is `#aiden-office`.
+All primary sections must be reachable through desktop and responsive mobile navigation. Preserve existing hash links where practical; the retired `#aiden` and `#aiden-office` anchors must still resolve to the agent desk section so published links keep working.
 
-## Aiden Virtual Executive Office
-- Official designation: **CHIEF OPERATIONAL OFFICER (VIRTUAL)**.
-- Role description: **Founder-Configured AI Operational Assistant**.
-- Aiden provides virtual operational support through structured analysis, objective definition, evidence review, workflow design, documentation assistance, technical coordination and status reporting.
-- The public website interface currently supports conversation, approved public information and workflow assistance. Do not claim autonomous execution, connected-account access, live operational execution or external actions unless separately implemented and verified.
-- Aiden may analyse, recommend, prepare drafts and report. Aiden does not independently make binding decisions, represent the founder, send messages, spend money or change production systems.
+## Agent Desk
+- Designation: **OMARELIMARATH AGENT DESK** (a super-agent console). The former "Aiden Virtual Assistant" identity and the "Chief Operational Officer (Virtual)" title are retired and must not be reintroduced in copy, code or metadata.
+- The desk is a working surface, not a persona: it classifies the request, retrieves matching entries from the approved knowledge corpus, builds a sequence, synthesises an answer and verifies that answer before returning it.
+- The desk prepares. It does not independently make binding decisions, represent the founder, send messages, spend money, change production systems or execute external actions.
+- Every answer is grounded in the approved corpus (biography, vision, mission, values, commitments, projects, craft, contact) and is labelled with a verification verdict: GROUNDED, REVIEW or BOUNDARY.
+- The public interface supports conversation, approved public information and workflow assistance. Do not claim autonomous execution, connected-account access, live operational execution or external actions unless separately implemented and verified.
 - Omar El Imarath retains principal authority and approval rights.
-- Keep the existing Aiden chat interface and API contract unless a change is necessary and separately verified.
+- The chat API contract is unchanged: `POST /api/chat` with `{ message, history }` returning `{ reply }`. The edge Worker remains the primary backend; the same-origin route is a local development fallback only.
+- The deployed edge Worker still carries the previous persona until it is redeployed. The client normalises the retired wording out of replies before display.
 
 ## Existing application and service boundaries
 - Front end: React + Vite.
@@ -60,5 +61,5 @@ All primary sections must be reachable through desktop and responsive mobile nav
 - Build and type-check the React/Vite project.
 - Verify the Pages preview before production deployment.
 - Verify desktop and mobile navigation, section anchors, portrait assets, the preserved `/studio` route, SEO metadata, sitemap and robots policy.
-- Verify the Aiden API health endpoint and a role/authority response.
+- Verify the agent API health endpoint and a role/authority response.
 - Report actual results and any unverified items; never claim a test passed without its output.

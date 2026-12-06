@@ -1,6 +1,6 @@
 import React, { FormEvent, useEffect, useRef, useState } from 'react';
 import OEISolutions from './OEISolutions';
-import { AIDEN_API_CHAT, AIDEN_API_HEALTH } from './lib/aiden';
+import { AGENT_API_CHAT, AGENT_API_HEALTH, sanitizeReply } from './lib/agent';
 import {
   ArrowDown, ArrowUpRight, Check, GitBranch, Linkedin, Mail, Menu,
   MessageCircle, Send, ShieldCheck, Sparkles, Terminal, X, Zap
@@ -56,7 +56,7 @@ function PortfolioStudio() {
   const [activePhoto, setActivePhoto] = useState(0);
   const [apiState, setApiState] = useState<'checking' | 'online' | 'offline'>('checking');
   const [messages, setMessages] = useState<ChatMessage[]>([
-    { role: 'model', text: "Welcome to Omar El Imarath's Digital Headquarters. I am Aiden, Omar's virtual assistant. I can answer questions about Omar's biography, vision, mission, values, commitments, projects and contact details." }
+    { role: 'model', text: "Welcome to Omar El Imarath's Digital Headquarters. This is the agent desk. I work from Omar's published record — biography, vision, mission, values, commitments, projects and contact details." }
   ]);
   const [draft, setDraft] = useState('');
   const [sending, setSending] = useState(false);
@@ -65,7 +65,7 @@ function PortfolioStudio() {
 
   useEffect(() => {
     let active = true;
-    fetch(AIDEN_API_HEALTH)
+    fetch(AGENT_API_HEALTH)
       .then((response) => {
         if (!response.ok) throw new Error('API unavailable');
         return response.json();
@@ -99,7 +99,7 @@ function PortfolioStudio() {
     setChatError('');
 
     try {
-      const response = await fetch(AIDEN_API_CHAT, {
+      const response = await fetch(AGENT_API_CHAT, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
@@ -111,7 +111,7 @@ function PortfolioStudio() {
       if (!response.ok || typeof data.reply !== 'string') {
         throw new Error(data.error || 'The assistant could not respond. Please try again.');
       }
-      setMessages((current) => [...current, { role: 'model', text: data.reply }]);
+      setMessages((current) => [...current, { role: 'model', text: sanitizeReply(data.reply) }]);
     } catch (error) {
       setChatError(error instanceof Error ? error.message : 'Connection failed. Please try again.');
     } finally {
@@ -185,7 +185,7 @@ function PortfolioStudio() {
                 EXPLORE THE WORK <ArrowDown className="ml-3 inline h-4 w-4 transition group-hover:translate-y-1" />
               </button>
               <button onClick={() => setChatOpen(true)} className="flex items-center gap-2 rounded-full border border-white/20 px-6 py-4 text-xs font-bold text-white transition hover:border-white/60 hover:bg-white/[.05]">
-                <MessageCircle size={15} /> CHAT WITH AIDEN
+                <MessageCircle size={15} /> OPEN AGENT DESK
               </button>
             </div>
 
@@ -316,7 +316,7 @@ function PortfolioStudio() {
             <div className="flex items-center justify-between bg-[#f1f1f1] px-5 py-4 text-[#10120c]">
               <div className="flex items-center gap-3">
                 <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#10120c] text-[#f1f1f1]"><Sparkles size={18} /></div>
-                <div><p className="text-sm font-bold">AIDEN</p><p className="mt-0.5 text-[10px] text-[#555555]">Omar’s virtual assistant</p></div>
+                <div><p className="text-sm font-bold">AGENT DESK</p><p className="mt-0.5 text-[10px] text-[#555555]">Omar’s agent desk</p></div>
               </div>
               <button onClick={() => setChatOpen(false)} className="rounded-full p-2 hover:bg-black/10" aria-label="Close assistant"><X size={18} /></button>
             </div>

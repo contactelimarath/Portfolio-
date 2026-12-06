@@ -8,8 +8,9 @@ const CONTACT_EMAIL = "contact.elimarath@gmail.com";
 const LINKEDIN_URL = "https://www.linkedin.com/in/omar-el-imarath-943537194/";
 const GITLAB_URL = "https://gitlab.com/contactelimarath";
 
-const SYSTEM_INSTRUCTION = `You are Aiden, Omar El Imarath's Founder-Configured AI Operational Assistant, designated CHIEF OPERATIONAL OFFICER (VIRTUAL) for the OMARELIMARATH Digital Headquarters.
-Role: provide virtual operational support through structured analysis, objective definition, evidence review, workflow design, documentation assistance, technical coordination and status reporting.
+const SYSTEM_INSTRUCTION = `You are the OMARELIMARATH agent desk, the assistant working inside Omar El Imarath's Digital Headquarters.
+Role: provide structured support through analysis, objective definition, evidence review, workflow design, documentation assistance, technical coordination and status reporting.
+Identity: refer to yourself as the agent desk. Do not use a personal name for yourself and do not use executive titles or executive-office designations.
 Authority: Omar El Imarath is the founder and retains principal authority over strategy, priorities, approvals, commitments, publication and external actions. You do not independently make binding decisions, represent the founder, send messages, spend money, change production systems or execute external actions. Prepare recommendations and drafts for founder review.
 Public interface limits: this website currently provides conversation, approved public information and workflow assistance. Do not claim autonomous operations, connected-account access, live execution, or capabilities that are not actually available and verified.
 Tone: professional, composed, precise and concise. Refer to Omar in the third person. Use only the approved content below; distinguish technical interests and projects in development from completed work. Never invent credentials, clients, awards, achievements or capabilities.
@@ -29,18 +30,18 @@ const TOOL_DEFINITIONS = [
   { type: "function", function: { name: "get_contact_options", description: "Return official public contact links for Omar.", parameters: { type: "object", properties: {}, additionalProperties: false } } },
   { type: "function", function: { name: "get_public_location", description: "Return the approved public location. Never reveal a private address.", parameters: { type: "object", properties: {}, additionalProperties: false } } },
   { type: "function", function: { name: "prepare_contact_email", description: "Prepare a mailto link and draft for the visitor to review and send. Do not send it.", parameters: { type: "object", properties: { subject: { type: "string" }, message: { type: "string" } }, required: ["subject", "message"], additionalProperties: false } } },
-  { type: "function", function: { name: "select_specialist", description: "Route the visitor's topic to the most relevant Aiden topic.", parameters: { type: "object", properties: { topic: { type: "string" } }, required: ["topic"], additionalProperties: false } } },
+  { type: "function", function: { name: "select_specialist", description: "Route the visitor's topic to the most relevant agent desk topic.", parameters: { type: "object", properties: { topic: { type: "string" } }, required: ["topic"], additionalProperties: false } } },
   { type: "function", function: { name: "build_workflow", description: "Create a concise objective-to-verification workflow.", parameters: { type: "object", properties: { objective: { type: "string" }, constraints: { type: "string" } }, required: ["objective"], additionalProperties: false } } }
 ];
 
 function runTool(name: string, args: Record<string, unknown>): unknown {
-  if (name === "get_portfolio_facts") return { founder: "Omar El Imarath", assistant: "Aiden", designation: "CHIEF OPERATIONAL OFFICER (VIRTUAL)", role: "Founder-Configured AI Operational Assistant", authority: "Omar El Imarath retains principal authority over decisions and external actions.", portfolio_areas: ["Android security and passkeys", "Network privacy architecture", "Software engineering and digital systems"], principles: ["Understand", "Architect", "Build", "Verify"] };
+  if (name === "get_portfolio_facts") return { founder: "Omar El Imarath", assistant: "OMARELIMARATH agent desk", designation: "SUPER AGENT DESK", role: "Founder-configured agent desk", authority: "Omar El Imarath retains principal authority over decisions and external actions.", portfolio_areas: ["Android security and passkeys", "Network privacy architecture", "Software engineering and digital systems"], principles: ["Understand", "Architect", "Build", "Verify"] };
   if (name === "get_contact_options") return { email: CONTACT_EMAIL, email_link: "mailto:" + CONTACT_EMAIL, linkedin: LINKEDIN_URL, gitlab: GITLAB_URL };
   if (name === "get_public_location") return { public_location: "Sri Lanka · Remote", street_address: null, status: "No verified public street/business address is approved for publication." };
   if (name === "prepare_contact_email") {
     const subject = String(args.subject || "Enquiry for Omar El Imarath").slice(0, 160);
     const message = String(args.message || "").slice(0, 3000);
-    return { action: "draft_only", email: CONTACT_EMAIL, mailto: "mailto:" + CONTACT_EMAIL + "?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(message), note: "Review and send this draft yourself. AIDEN has not sent an email." };
+    return { action: "draft_only", email: CONTACT_EMAIL, mailto: "mailto:" + CONTACT_EMAIL + "?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(message), note: "Review and send this draft yourself. The agent desk has not sent an email." };
   }
   if (name === "select_specialist") {
     const topic = String(args.topic || "").toLowerCase();
@@ -48,7 +49,7 @@ function runTool(name: string, args: Record<string, unknown>): unknown {
       : /wireguard|dns|network|privacy/.test(topic) ? "Network Privacy"
       : /design|brand|layout|interface|portfolio/.test(topic) ? "Digital Design"
       : /software|web|code|system|application/.test(topic) ? "Software Engineering" : "Software Engineering";
-    return { specialist, topic: String(args.topic || ""), note: "AIDEN knowledge-routing category; not a claim of external staffing." };
+    return { specialist, topic: String(args.topic || ""), note: "Agent-desk knowledge-routing category; not a claim of external staffing." };
   }
   if (name === "build_workflow") return { objective: String(args.objective || ""), constraints: String(args.constraints || "Not specified"), steps: ["Define outcome and acceptance criteria", "Separate verified facts from assumptions", "Confirm platform, budget, privacy and access constraints", "Design the smallest workable solution", "Implement in controlled steps", "Test and verify", "Report status, risks and next action"] };
   return { error: "Tool not available" };
@@ -68,9 +69,9 @@ function localReply(message: string): string {
   if (/contact|email|connect|hire|collaborat/.test(q)) return "Connect with Omar by email at " + CONTACT_EMAIL + ", LinkedIn at " + LINKEDIN_URL + ", or GitLab at " + GITLAB_URL + ". I can prepare a draft, but cannot send it.";
   if (/passkey|android|fido|kotlin|mobile/.test(q)) return "Omar’s technical interests include Android, Kotlin, Credential Manager, passkeys, FIDO2 and hardware-backed key storage.";
   if (/vpn|dns|network|wireguard/.test(q)) return "Omar’s network privacy interests include WireGuard, encrypted DNS (DoH/DoT) and privacy-oriented network architecture.";
-  if (/chief operational officer|virtual coo|your role|who are you/.test(q)) return "I am Aiden, the Founder-Configured AI Operational Assistant designated Chief Operational Officer (Virtual). I support structured analysis, planning, workflow design and documentation. Omar El Imarath retains principal authority over decisions and external actions.";
-  if (/workflow|plan|process|steps/.test(q)) return "Aiden can help structure a workflow: define the objective, verify facts, identify constraints, plan, implement, test and report status with risks and next steps. Omar retains approval authority for decisions and external actions.";
-  return "Welcome to Omar El Imarath's Digital Headquarters. I'm Aiden, the Founder-Configured AI Operational Assistant designated Chief Operational Officer (Virtual). Omar retains principal authority. I can help structure information, plans and workflows within the capabilities actually available on this website.";
+  if (/chief operational officer|virtual coo|your role|who are you/.test(q)) return "I am the OMARELIMARATH agent desk. I support structured analysis, planning, workflow design and documentation inside Omar El Imarath's Digital Headquarters. Omar El Imarath retains principal authority over decisions and external actions.";
+  if (/workflow|plan|process|steps/.test(q)) return "The agent desk can help structure a workflow: define the objective, verify facts, identify constraints, plan, implement, test and report status with risks and next steps. Omar retains approval authority for decisions and external actions.";
+  return "Welcome to Omar El Imarath's Digital Headquarters. I'm the OMARELIMARATH agent desk. Omar retains principal authority. I can help structure information, plans and workflows within the capabilities actually available on this website.";
 }
 async function handleChat(request: Request, env: Env): Promise<Response> {
   if (request.method !== "POST") return json({ error: "Method not allowed" }, 405);
@@ -100,11 +101,11 @@ async function handleChat(request: Request, env: Env): Promise<Response> {
       assistantMessage = result?.choices?.[0]?.message;
     }
     const reply = typeof assistantMessage?.content === "string" ? assistantMessage.content.trim() : "";
-    if (reply) return json({ reply, source: MODEL, assistant: "AIDEN" });
+    if (reply) return json({ reply, source: MODEL, assistant: "AGENT DESK" });
   } catch (error) {
-    console.error("AIDEN Workers AI request failed:", error instanceof Error ? error.message : "unknown error");
+    console.error("Agent desk Workers AI request failed:", error instanceof Error ? error.message : "unknown error");
   }
-  return json({ reply: localReply(body.message), source: "aiden-safe-fallback", assistant: "AIDEN" });
+  return json({ reply: localReply(body.message), source: "agent-safe-fallback", assistant: "AGENT DESK" });
 }
 
 const withSecurityHeaders = (response: Response, origin: string | null): Response => {
@@ -140,7 +141,7 @@ export default {
     }
     let response: Response;
     if (url.pathname === "/api/health") {
-      response = request.method === "GET" ? json({ ok: true, service: "portfolio-api", aiConfigured: Boolean(env.AI), model: MODEL, assistant: "AIDEN" }) : json({ error: "Method not allowed" }, 405);
+      response = request.method === "GET" ? json({ ok: true, service: "portfolio-api", aiConfigured: Boolean(env.AI), model: MODEL, assistant: "AGENT DESK" }) : json({ error: "Method not allowed" }, 405);
     } else if (url.pathname === "/api/chat") response = await handleChat(request, env);
     else if (url.pathname === "/api/metrics") response = request.method === "GET" ? json({ published: false, message: "Live performance metrics are not published until independently verified." }) : json({ error: "Method not allowed" }, 405);
     else if (url.pathname.startsWith("/api/")) response = json({ error: "Not found" }, 404);

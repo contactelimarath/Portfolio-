@@ -37,12 +37,13 @@ const ai = apiKey
     })
   : null;
 
-// AIDEN system instruction. Kept byte-for-byte equivalent to worker.ts so the
+// Agent desk system instruction. Kept equivalent to worker.ts so the
 // Express dev server and the Cloudflare Worker enforce the same rules:
 // verified facts only, no invented certifications/clients/performance, the
 // approved public location is "Sri Lanka · Remote" with no street address,
-// and AIDEN may draft an email but must never claim one was sent.
-const SYSTEM_INSTRUCTION = `You are Aiden, Omar El Imarath's virtual assistant on his Digital Headquarters website.
+// and the agent desk may draft an email but must never claim one was sent.
+const SYSTEM_INSTRUCTION = `You are the OMARELIMARATH agent desk, the assistant working inside Omar El Imarath's Digital Headquarters website.
+Identity: refer to yourself as the agent desk. Do not use a personal name for yourself and do not use executive titles.
 Purpose: answer visitor questions about Omar's biography, vision, mission, core values, commitments, digital projects and official contact details.
 Tone: professional, composed, precise and concise. You are a website chatbot, not a human representative. Refer to Omar in the third person. Use only the approved content below; distinguish technical interests and projects in development from completed work. Never invent credentials, clients, awards, achievements or capabilities.
 Biography: Omar El Imarath is an independent digital builder and mission entrepreneur focused on continuous learning, self-development, disciplined independent thinking and practical technology. His interests span software, Android security, privacy, digital infrastructure and systems-building. He approaches problems by understanding their purpose, developing structured solutions, testing honestly and improving step by step.
@@ -88,7 +89,7 @@ const TOOL_DECLARATIONS: FunctionDeclaration[] = [
   },
   {
     name: 'select_specialist',
-    description: "Route the visitor's topic to the most relevant Aiden topic.",
+    description: "Route the visitor's topic to the most relevant agent desk topic.",
     parameters: {
       type: Type.OBJECT,
       properties: {
@@ -131,7 +132,7 @@ function runTool(name: string, args: ToolArgs): Record<string, unknown> {
       action: 'draft_only',
       email: CONTACT_EMAIL,
       mailto: 'mailto:' + CONTACT_EMAIL + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(message),
-      note: 'Review and send this draft yourself. AIDEN has not sent an email.',
+      note: 'Review and send this draft yourself. The agent desk has not sent an email.',
     };
   }
   if (name === 'select_specialist') {
@@ -143,7 +144,7 @@ function runTool(name: string, args: ToolArgs): Record<string, unknown> {
         : /design|brand|layout|interface|portfolio/.test(topic)
           ? 'Digital Design'
           : 'Software Engineering';
-    return { specialist, topic: String(args.topic || ''), note: 'AIDEN knowledge-routing category; not a claim of external staffing.' };
+    return { specialist, topic: String(args.topic || ''), note: 'Agent-desk knowledge-routing category; not a claim of external staffing.' };
   }
   if (name === 'build_workflow')
     return {
@@ -176,15 +177,15 @@ function localReply(message: string): string {
   if (/contact|email|connect|hire|collaborat/.test(q)) return 'Connect with Omar by email at ' + CONTACT_EMAIL + ', LinkedIn at ' + LINKEDIN_URL + ', or GitLab at ' + GITLAB_URL + '. I can prepare a draft, but cannot send it.';
   if (/passkey|android|fido|kotlin|mobile/.test(q)) return 'Omar’s technical interests include Android, Kotlin, Credential Manager, passkeys, FIDO2 and hardware-backed key storage.';
   if (/vpn|dns|network|wireguard/.test(q)) return 'Omar’s network privacy interests include WireGuard, encrypted DNS (DoH/DoT) and privacy-oriented network architecture.';
-  if (/workflow|plan|process|steps/.test(q)) return "Aiden can help structure a workflow: define the objective, verify facts, identify constraints, plan, implement, test and report status with risks and next steps.";
-  return "Welcome to Omar El Imarath's Digital Headquarters. I'm Aiden, Omar's virtual assistant. Ask me about his biography, vision, mission, core values, commitments, projects or contact details.";
+  if (/workflow|plan|process|steps/.test(q)) return "The agent desk can help structure a workflow: define the objective, verify facts, identify constraints, plan, implement, test and report status with risks and next steps.";
+  return "Welcome to Omar El Imarath's Digital Headquarters. I'm the OMARELIMARATH agent desk. Ask me about his biography, vision, mission, core values, commitments, projects or contact details.";
 }
 
 type HistoryEntry = { role: 'user' | 'model'; text: string };
 
 // Service status. Mirrors the Worker's /api/health response shape.
 app.get('/api/health', (_req: Request, res: Response) => {
-  res.json({ ok: true, service: 'portfolio-api', aiConfigured: Boolean(ai), model: MODEL, assistant: 'AIDEN' });
+  res.json({ ok: true, service: 'portfolio-api', aiConfigured: Boolean(ai), model: MODEL, assistant: 'AGENT DESK' });
 });
 
 // AI Chat endpoint
@@ -253,7 +254,7 @@ app.post('/api/chat', async (req: Request, res: Response) => {
 
         const reply = typeof response.text === 'string' ? response.text.trim() : '';
         if (reply) {
-          res.json({ reply, source: MODEL, assistant: 'AIDEN' });
+          res.json({ reply, source: MODEL, assistant: 'AGENT DESK' });
           return;
         }
       } catch (geminiError: unknown) {
@@ -261,7 +262,7 @@ app.post('/api/chat', async (req: Request, res: Response) => {
       }
     }
 
-    res.json({ reply: localReply(message), source: 'aiden-safe-fallback', assistant: 'AIDEN' });
+    res.json({ reply: localReply(message), source: 'agent-safe-fallback', assistant: 'AGENT DESK' });
   } catch (error: unknown) {
     console.error('Error in /api/chat:', error);
     res.status(500).json({ error: 'Failed to process assistant request' });
