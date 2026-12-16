@@ -1,3 +1,32 @@
+(function () {
+  if (window.parent === window || window.__PRODUCTOS_PREVIEW_ACTIVITY__) return;
+  window.__PRODUCTOS_PREVIEW_ACTIVITY__ = true;
+  var positions = new WeakMap();
+  positions.set(document, window.scrollY);
+  var lastAction = "";
+  var lastSent = 0;
+  function send(action) {
+    var now = Date.now();
+    if (action === lastAction && now - lastSent < 150) return;
+    lastAction = action;
+    lastSent = now;
+    window.parent.postMessage({ type: "productos-preview-activity", action: action }, "*");
+  }
+  // Capture also covers nested scroll containers, touch, and keyboard scrolling.
+  document.addEventListener("scroll", function (event) {
+    var target = event.target;
+    if (!target || typeof target !== "object") return;
+    var y = target === document ? window.scrollY : target.scrollTop;
+    if (typeof y !== "number") return;
+    var previous = positions.has(target) ? positions.get(target) : 0;
+    if (Math.abs(y - previous) < 12) return;
+    positions.set(target, y);
+    send(y > previous ? "hide" : "reveal");
+  }, { capture: true, passive: true });
+  document.addEventListener("pointermove", function (event) {
+    if (event.pointerType !== "touch") send(event.clientY <= 12 ? "reveal" : "content");
+  }, { passive: true });
+})();
 (function() {
   // Double-load guard. Deliberately NOT "is an element with our id present":
   // agent-authored badges claim that same id, which made the platform badge
